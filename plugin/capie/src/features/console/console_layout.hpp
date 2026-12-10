@@ -34,23 +34,23 @@ using core::uptr;
 using engine::MsvcString;
 
 /// @brief RVA of the console singleton slot (stored by `console.singleton_create`, pins `console.singleton_store*`).
-inline constexpr uptr console_slot_rva = 0x36959D0;
+inline constexpr uptr console_slot_rva = 0x369FF00;
 /// @brief RVA of the add-or-replace function (`console.add_or_replace`).
-inline constexpr uptr add_or_replace_rva = 0x253AB60;
+inline constexpr uptr add_or_replace_rva = 0x2541800;
 /// @brief RVA of MSVC `std::string::assign(const char*, size_t)` (called by `set_cosmetic_tag`).
-inline constexpr uptr string_assign_rva = 0x12B450;
+inline constexpr uptr string_assign_rva = 0x12B670;
 /// @brief RVA of the vanilla `set_cosmetic_tag` console action.
-inline constexpr uptr set_cosmetic_tag_rva = 0x29A170;
+inline constexpr uptr set_cosmetic_tag_rva = 0x29A650;
 /// @brief RVA of the vanilla `drop_cosmetic_tag` console action.
-inline constexpr uptr drop_cosmetic_tag_rva = 0x26AD90;
+inline constexpr uptr drop_cosmetic_tag_rva = 0x26AFA0;
 /// @brief RVA of the vanilla `eval_effect` console action.
-inline constexpr uptr eval_effect_rva = 0x27AF70;
+inline constexpr uptr eval_effect_rva = 0x27B180;
 /// @brief RVA of the console command lookup (by name and alias).
-inline constexpr uptr lookup_rva = 0x253B700;
+inline constexpr uptr lookup_rva = 0x25423A0;
 /// @brief RVA of the `CCountry` cosmetic-tag setter the vanilla `set_cosmetic_tag` calls.
-inline constexpr uptr country_set_cosmetic_rva = 0x75A560;
+inline constexpr uptr country_set_cosmetic_rva = 0x75A9B0;
 /// @brief RVA of the dispatcher's gate message ("Console not available in multiplayer or ironman mode.").
-inline constexpr uptr gate_message_rva = 0x2C09810;
+inline constexpr uptr gate_message_rva = 0x2C12B10;
 
 /// @brief Offset of the entry array data pointer in the console.
 inline constexpr uptr console_entries = 0x00;
@@ -154,7 +154,7 @@ inline constexpr uptr sprite_find_rva = core::rva::sprite_find;
 /// @brief RVA of the global sprite database pointer (read by the portrait validity check).
 inline constexpr uptr sprite_database_rva = core::rva::sprite_database_global;
 /// @brief RVA of the tag parser called by `set_cosmetic_tag`.
-inline constexpr uptr tag_parse_rva = 0x116C330;
+inline constexpr uptr tag_parse_rva = 0x116F010;
 /// @brief RVA of the country lookup called by `set_cosmetic_tag`.
 inline constexpr uptr country_of_rva = core::rva::country_of;
 /// @brief Offset of the cosmetic tag string in a country (pin `country.cosmetic_tag`: `lea rsi,[rcx+1488]`).

@@ -35,21 +35,21 @@ using core::uptr;
 
 /// @brief Window field stores in Tick and in the inlined window construction of the rebuild.
 inline constexpr core::InstructionPin instruction_pins[] = {
-    {"tick.window_desired", 0xBDD5A4, "8883F90B0000"},               // Tick: mov [rbx+BF9],al (visible trigger)
-    {"window_ctor.idler", 0xBDDC6A, "4889BBE0000000"},               // mov [rbx+E0],rdi
-    {"window_ctor.model", 0xBDDC71, "4889B3E8000000"},               // mov [rbx+E8],rsi (scripted-GUI template)
-    {"window_ctor.manager", 0xBDDC78, "4C89B3F0000000"},             // mov [rbx+F0],r14 (the manager)
-    {"window_ctor.root_zero", 0xBDDC7F, "33F64889B3F8000000"},       // xor esi,esi; mov [rbx+F8],rsi
-    {"window_ctor.parent_zero", 0xBDDC88, "4889B300010000"},         // mov [rbx+100],rsi
-    {"window_ctor.parent_sg_zero", 0xBDDC8F, "4889B308010000"},      // mov [rbx+108],rsi
-    {"window_ctor.context", 0xBDDC96, "488D8B10010000"},             // lea rcx,[rbx+110]: this of the context ctor
-    {"window_ctor.parent_seen", 0xBDDCAC, "66C783F80B00000100"},     // mov word [rbx+BF8],1 (parent seen, desired 0)
+    {"tick.window_desired", 0xBDF5E4, "8883F90B0000"},               // Tick: mov [rbx+BF9],al (visible trigger)
+    {"window_ctor.idler", 0xBDFCAA, "4889BBE0000000"},               // mov [rbx+E0],rdi
+    {"window_ctor.model", 0xBDFCB1, "4889B3E8000000"},               // mov [rbx+E8],rsi (scripted-GUI template)
+    {"window_ctor.manager", 0xBDFCB8, "4C89B3F0000000"},             // mov [rbx+F0],r14 (the manager)
+    {"window_ctor.root_zero", 0xBDFCBF, "33F64889B3F8000000"},       // xor esi,esi; mov [rbx+F8],rsi
+    {"window_ctor.parent_zero", 0xBDFCC8, "4889B300010000"},         // mov [rbx+100],rsi
+    {"window_ctor.parent_sg_zero", 0xBDFCCF, "4889B308010000"},      // mov [rbx+108],rsi
+    {"window_ctor.context", 0xBDFCD6, "488D8B10010000"},             // lea rcx,[rbx+110]: this of the context ctor
+    {"window_ctor.parent_seen", 0xBDFCEC, "66C783F80B00000100"},     // mov word [rbx+BF8],1 (parent seen, desired 0)
 };
 
 /// @brief The construction's two calls: the context constructor, then Bind on the new window.
 inline constexpr core::RipPin target_pins[] = {
-    {"window_ctor.context_ctor_call", 0xBDDCA7, 0xBDDCAB, core::rva::window_context_ctor},
-    {"window_ctor.bind_call", 0xBDDCCE, 0xBDDCD2, core::rva::window_bind},
+    {"window_ctor.context_ctor_call", 0xBDFCE7, 0xBDFCEB, core::rva::window_context_ctor},
+    {"window_ctor.bind_call", 0xBDFD0E, 0xBDFD12, core::rva::window_bind},
 };
 
 /// @brief Expected instruction pins.

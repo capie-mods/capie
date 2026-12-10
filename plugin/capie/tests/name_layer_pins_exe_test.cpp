@@ -113,21 +113,21 @@ void exe_tests(const char* path) {
               std::string("corrupt byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip(0x75F850 + 2, "name.update_names");
-    flip(0x735D50 + 4, "name.build_name_key");
-    flip(0x37DB05 + 3, "name.set_variable_execute");    // the +0x58 displacement is in the signature
-    flip(0xC1C0A8 + 3, "name.variable_find");           // mask displacement +0x14
-    flip(0xC1F5C6 + 3, "name.variable_get");            // value offset +0x28
-    flip(0x58ACBB + 3, "country.variables");            // displacement 0x218
-    flip(0x58D699 + 3, "scoped_variable.name_data");    // displacement 0x70
-    flip(0x1AF582 + 3, "gamestate.country_count");      // displacement 0x31C
-    flip(0x75FC13, "update_names.build_name_key");      // rel32 to BuildNameKey
-    flip(0x1AF577, "gamestate.global");                 // RIP displacement to the game state global
-    flip(0xDF9AB0 + 4, "faction.get_name");             // GetName prologue
-    flip(0x11F800 + 3, "faction.string_copy");          // string copy prologue
-    flip(0x4CA798 + 3, "faction.leader_first_member");  // members displacement 0x58
-    flip(0xCBCE1F + 3, "faction.member_count");         // count displacement 0x64
-    flip(0xDF9AC9, "faction.get_name_copy");            // rel32 to the string copy (masked in the signature)
+    flip(0x75FCA0 + 2, "name.update_names");
+    flip(0x7361A0 + 4, "name.build_name_key");
+    flip(0x37E025 + 3, "name.set_variable_execute");    // the +0x58 displacement is in the signature
+    flip(0xC1E0F8 + 3, "name.variable_find");           // mask displacement +0x14
+    flip(0xC21616 + 3, "name.variable_get");            // value offset +0x28
+    flip(0x58B19B + 3, "country.variables");            // displacement 0x218
+    flip(0x58DB79 + 3, "scoped_variable.name_data");    // displacement 0x70
+    flip(0x1AF7A2 + 3, "gamestate.country_count");      // displacement 0x31C
+    flip(0x760063, "update_names.build_name_key");      // rel32 to BuildNameKey
+    flip(0x1AF797, "gamestate.global");                 // RIP displacement to the game state global
+    flip(0xDFB840 + 4, "faction.get_name");             // GetName prologue
+    flip(0x11F9C0 + 3, "faction.string_copy");          // string copy prologue
+    flip(0x4CAC78 + 3, "faction.leader_first_member");  // members displacement 0x58
+    flip(0xCBEE6F + 3, "faction.member_count");         // count displacement 0x64
+    flip(0xDFB859, "faction.get_name_copy");            // rel32 to the string copy (masked in the signature)
     check(pins::first_failed_pin(text) == nullptr, "restored image passes again");
 }
 

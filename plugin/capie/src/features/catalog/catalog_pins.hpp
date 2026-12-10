@@ -41,28 +41,28 @@ inline constexpr core::Signature vp_signatures[] = {
 
 /// @brief State, province, scope and thread-guard layout in the game's instructions.
 inline constexpr core::InstructionPin vp_instruction_pins[] = {
-    {"scope.state_id", 0xBE05B8, "8b9368040000"},           // mov edx,[rbx+468]: context scope +3C0, state id +A8
-    {"scope.set_state", 0x583B8F, "89b9a8000000"},          // mov [rcx+A8],edi
-    {"state.count", 0x3E991D, "3b81d4020000"},              // cmp eax,[rcx+2D4]: state slots
-    {"state.array", 0x3E9928, "488b81c80200004c8b04d0"},    // mov rax,[rcx+2C8]; mov r8,[rax+rdx*8]
-    {"state.province_count", 0xA2BF3A, "8b7924"},           // mov edi,[rcx+24]
-    {"state.provinces", 0xA2BF4B, "4c8b5918"},              // mov r11,[rcx+18]
-    {"province.vp_read", 0xA2BF57, "448b4038"},             // mov r8d,[rax+38]
-    {"province.vp_write", 0xEF5B56, "895138"},              // mov [rcx+38],edx
-    {"province.id", 0xEF21BB, "8b91a4000000"},              // mov edx,[rcx+A4]
-    {"province.custom_name", 0xEF2698, "4883795000"},       // cmp qword [rcx+50],0: custom name length
-    {"province.custom_string", 0xEF269F, "488d5140"},       // lea rdx,[rcx+40]
-    {"tls.thread_forbid", 0x143CB55, "b810000000833c1800"},  // mov eax,10; cmp dword [rax+rbx],0
-    {"string.big_threshold", 0x143C45F, "4881fa00100000"},  // cmp rdx,1000
-    {"string.big_extra", 0x143C468, "4883c227"},            // add rdx,27
-    {"string.big_check", 0x143C477, "4883f81f"},            // cmp rax,1F
+    {"scope.state_id", 0xBE25F8, "8b9368040000"},           // mov edx,[rbx+468]: context scope +3C0, state id +A8
+    {"scope.set_state", 0x58406F, "89b9a8000000"},          // mov [rcx+A8],edi
+    {"state.count", 0x3E9E3D, "3b81d4020000"},              // cmp eax,[rcx+2D4]: state slots
+    {"state.array", 0x3E9E48, "488b81c80200004c8b04d0"},    // mov rax,[rcx+2C8]; mov r8,[rax+rdx*8]
+    {"state.province_count", 0xA2D46A, "8b7924"},           // mov edi,[rcx+24]
+    {"state.provinces", 0xA2D47B, "4c8b5918"},              // mov r11,[rcx+18]
+    {"province.vp_read", 0xA2D487, "448b4038"},             // mov r8d,[rax+38]
+    {"province.vp_write", 0xEF78A6, "895138"},              // mov [rcx+38],edx
+    {"province.id", 0xEF3F0B, "8b91a4000000"},              // mov edx,[rcx+A4]
+    {"province.custom_name", 0xEF43E8, "4883795000"},       // cmp qword [rcx+50],0: custom name length
+    {"province.custom_string", 0xEF43EF, "488d5140"},       // lea rdx,[rcx+40]
+    {"tls.thread_forbid", 0x14419F5, "b810000000833c1800"},  // mov eax,10; cmp dword [rax+rbx],0
+    {"string.big_threshold", 0x14412FF, "4881fa00100000"},  // cmp rdx,1000
+    {"string.big_extra", 0x1441308, "4883c227"},            // add rdx,27
+    {"string.big_check", 0x1441317, "4883f81f"},            // cmp rax,1F
 };
 
 /// @brief Call and global targets of the VP view.
 inline constexpr core::RipPin vp_target_pins[] = {
-    {"scope.calls_set_state", 0xBE05D1, 0xBE05D5, core::rva::scope_set_state},
-    {"tls.index", 0x143CB2F, 0x143CB33, core::rva::tls_index},
-    {"string.calls_delete", 0x143C481, 0x143C485, core::rva::game_delete},
+    {"scope.calls_set_state", 0xBE2611, 0xBE2615, core::rva::scope_set_state},
+    {"tls.index", 0x14419CF, 0x14419D3, core::rva::tls_index},
+    {"string.calls_delete", 0x1441321, 0x1441325, core::rva::game_delete},
 };
 
 /// @brief Slot-sprite functions (spikes and catalogs).
@@ -73,28 +73,28 @@ inline constexpr core::Signature sprite_signatures[] = {
 
 /// @brief The lazy loader's three writes and its calls (runtime catalogs research 3.6).
 inline constexpr core::InstructionPin sprite_instruction_pins[] = {
-    {"sprite.lazy_flag", 0x22AB7A4, "388ed3010000"},           // cmp [rsi+1D3],cl
-    {"sprite.texture_id", 0x22AB7B0, "83bea0010000ff"},        // cmp dword [rsi+1A0],-1
-    {"sprite.path_length", 0x22AB7BD, "48398e80000000"},       // cmp [rsi+80],rcx
-    {"sprite.database", 0x22AB7CA, "488b4648"},                // mov rax,[rsi+48]
-    {"sprite.texmgr", 0x22AB7CE, "488bb870010000"},            // mov rdi,[rax+170]
-    {"sprite.options", 0x22AB7D9, "c744243401000001"},         // the load-flags word of the AddTexture options
-    {"sprite.path", 0x22AB7ED, "488d5670"},                    // lea rdx,[rsi+70]
-    {"sprite.store_id", 0x22AB7F9, "8986a0010000"},            // mov [rsi+1A0],eax
-    {"sprite.store_texture", 0x22AB809, "48898670010000"},     // mov [rsi+170],rax
-    {"sprite.store_size", 0x22AB859, "488986a4000000"},        // mov [rsi+A4],rax
-    {"sprite.release_nolock", 0x248EDFD, "8bd3488bcfe8"},      // mov edx,ebx; mov rcx,rdi; call (under the lock)
+    {"sprite.lazy_flag", 0x22B1EF4, "388ed3010000"},           // cmp [rsi+1D3],cl
+    {"sprite.texture_id", 0x22B1F00, "83bea0010000ff"},        // cmp dword [rsi+1A0],-1
+    {"sprite.path_length", 0x22B1F0D, "48398e80000000"},       // cmp [rsi+80],rcx
+    {"sprite.database", 0x22B1F1A, "488b4648"},                // mov rax,[rsi+48]
+    {"sprite.texmgr", 0x22B1F1E, "488bb870010000"},            // mov rdi,[rax+170]
+    {"sprite.options", 0x22B1F29, "c744243401000001"},         // the load-flags word of the AddTexture options
+    {"sprite.path", 0x22B1F3D, "488d5670"},                    // lea rdx,[rsi+70]
+    {"sprite.store_id", 0x22B1F49, "8986a0010000"},            // mov [rsi+1A0],eax
+    {"sprite.store_texture", 0x22B1F59, "48898670010000"},     // mov [rsi+170],rax
+    {"sprite.store_size", 0x22B1FA9, "488986a4000000"},        // mov [rsi+A4],rax
+    {"sprite.release_nolock", 0x2495A9D, "8bd3488bcfe8"},      // mov edx,ebx; mov rcx,rdi; call (under the lock)
 };
 
 /// @brief Calls of the lazy loader, the sprite database and FindSprite.
 inline constexpr core::RipPin sprite_target_pins[] = {
-    {"sprite.calls_add_texture", 0x22AB7F5, 0x22AB7F9, core::rva::texture_add},
-    {"sprite.calls_get_texture", 0x22AB805, 0x22AB809, core::rva::texture_get},
-    {"sprite.calls_texture_size", 0x22AB823, 0x22AB827, core::rva::texture_size},
-    {"sprite.database_global", 0x143CAF4, 0x143CAF8, core::rva::sprite_database_global},
-    {"sprite.calls_find", 0x143CAF9, 0x143CAFD, core::rva::sprite_find},
-    {"sprite.set_file_releases", 0x22AB03D, 0x22AB041, core::rva::texture_release},
-    {"sprite.set_file_adds", 0x22AB060, 0x22AB064, core::rva::texture_add},
+    {"sprite.calls_add_texture", 0x22B1F45, 0x22B1F49, core::rva::texture_add},
+    {"sprite.calls_get_texture", 0x22B1F55, 0x22B1F59, core::rva::texture_get},
+    {"sprite.calls_texture_size", 0x22B1F73, 0x22B1F77, core::rva::texture_size},
+    {"sprite.database_global", 0x1441994, 0x1441998, core::rva::sprite_database_global},
+    {"sprite.calls_find", 0x1441999, 0x144199D, core::rva::sprite_find},
+    {"sprite.set_file_releases", 0x22B178D, 0x22B1791, core::rva::texture_release},
+    {"sprite.set_file_adds", 0x22B17B0, 0x22B17B4, core::rva::texture_add},
 };
 
 /// @brief Expected counts (a table edit must update them).

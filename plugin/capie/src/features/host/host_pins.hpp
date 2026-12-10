@@ -23,37 +23,37 @@ namespace capie::host::pins {
 
 /// @brief Functions whose bytes establish the chain (report 3, "Sygnatury").
 inline constexpr core::Signature signatures[] = {
-    {"host.get_local_human", core::SignatureGroup::editor_callee, 0x1F1BE0,
+    {"host.get_local_human", core::SignatureGroup::editor_callee, 0x1F1E00,
      "40534883EC20488BD9488B0D????????488B01FF9088000000488BC8E8????????48638B04010000",
      "CGameState::GetLocalHuman: session vslot 0x88, humans +0x104 (report 1.4)"},
     {"host.get_session", core::SignatureGroup::editor_callee, layout::get_session, "488B8180030000C3",
      "CGameApplication::GetSession: mov rax,[rcx+380h] (report 1.1)"},
-    {"host.get_machine_id", core::SignatureGroup::editor_callee, 0x14910BF, "CC8B8184000000C3",
+    {"host.get_machine_id", core::SignatureGroup::editor_callee, 0x149633F, "CC8B8184000000C3",
      "CSession::GetMachineId: mov eax,[rcx+84h] (port 1.19.4.0; padding byte for uniqueness)"},
-    {"host.session_init", core::SignatureGroup::editor_callee, 0x22C72C0, "40534883EC204889742438418D40FF33F6",
+    {"host.session_init", core::SignatureGroup::editor_callee, 0x22CDA20, "40534883EC204889742438418D40FF33F6",
      "CSession::Init prologue: is_server = (mode-1) <= 1 (report 1.2)"},
-    {"host.is_from_host", core::SignatureGroup::editor_callee, 0x22DC6A0, "83790C010F94C0C3",
+    {"host.is_from_host", core::SignatureGroup::editor_callee, 0x22E2E00, "83790C010F94C0C3",
      "host-only command check: machine id 1 is the host (report 1.4)"},
 };
 
 /// @brief Offsets read by the probe, pinned in the game's own instructions.
 inline constexpr core::InstructionPin instruction_pins[] = {
-    {"session.is_server", 0x22C72F4, "88413C"},                      // mov [rcx+3C],al
-    {"session.mode", 0x22C72FA, "44894134"},                         // mov [rcx+34],r8d
-    {"session.machine_id_1", 0x22C7302, "C7818400000001000000"},     // mov dword [rcx+84],1
-    {"session.backend", 0x22C7316, "48895140"},                      // mov [rcx+40],rdx
-    {"lobby.session_is_server", 0x1D6709F, "FF908800000080783C00"},  // call [rax+88]; cmp byte [rax+3C],0
-    {"gamestate.human_count", 0x1F1C01, "48638B04010000"},           // movsxd rcx,[rbx+104]
-    {"gamestate.humans", 0x1F1C0F, "4C8B93F8000000"},                // mov r10,[rbx+F8]
-    {"human.machine_id", 0x1F1C1C, "498D8A98000000"},                // lea rcx,[r10+98]
-    {"human.stride", 0x1F1C2D, "4881C1A0000000"},                    // add rcx,0A0
-    {"human.name", 0x1A44DBB, "488D5320"},                           // lea rdx,[rbx+20] (USER_NAME)
-    {"human.ctor_machine_id", 0xC11F93, "41898698000000"},           // mov [r14+98],eax
+    {"session.is_server", 0x22CDA54, "88413C"},                      // mov [rcx+3C],al
+    {"session.mode", 0x22CDA5A, "44894134"},                         // mov [rcx+34],r8d
+    {"session.machine_id_1", 0x22CDA62, "C7818400000001000000"},     // mov dword [rcx+84],1
+    {"session.backend", 0x22CDA76, "48895140"},                      // mov [rcx+40],rdx
+    {"lobby.session_is_server", 0x1D6D01F, "FF908800000080783C00"},  // call [rax+88]; cmp byte [rax+3C],0
+    {"gamestate.human_count", 0x1F1E21, "48638B04010000"},           // movsxd rcx,[rbx+104]
+    {"gamestate.humans", 0x1F1E2F, "4C8B93F8000000"},                // mov r10,[rbx+F8]
+    {"human.machine_id", 0x1F1E3C, "498D8A98000000"},                // lea rcx,[r10+98]
+    {"human.stride", 0x1F1E4D, "4881C1A0000000"},                    // add rcx,0A0
+    {"human.name", 0x1A49B0B, "488D5320"},                           // lea rdx,[rbx+20] (USER_NAME)
+    {"human.ctor_machine_id", 0xC13FE3, "41898698000000"},           // mov [r14+98],eax
 };
 
 /// @brief RIP targets: the application global read by GetApplication.
 inline constexpr core::RipPin target_pins[] = {
-    {"app.global", 0x19A9943, 0x19A9947, layout::app_global},
+    {"app.global", 0x19AE503, 0x19AE507, layout::app_global},
 };
 
 /// @brief Vtable slots: GetSession of the application, idler slot 0x88 (report 1.1).

@@ -116,13 +116,13 @@ void exe_tests(const char* path) {
               std::string("corrupt byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip(0x75A579 + 3, "country.cosmetic_tag");     // displacement 0x1488
-    flip(0x253AF27, "console.singleton_store");     // RIP displacement to 35E1A80
-    flip(0x29A215, "set_cosmetic_tag.assign");      // rel32 to 129CA0
-    flip(0x253AB60 + 2, "console.add_or_replace");  // signature byte
-    flip(0x22A46E0 + 3, "console.sprite_find");     // signature byte (add rcx,100h)
-    flip(0x143CAF4, "portrait_valid.sprite_database");
-    flip(0x143CAF9, "portrait_valid.sprite_find");
+    flip(0x75A9C9 + 3, "country.cosmetic_tag");     // displacement 0x1488
+    flip(0x2541BC7, "console.singleton_store");     // RIP displacement to 35E1A80
+    flip(0x29A6F5, "set_cosmetic_tag.assign");      // rel32 to 129CA0
+    flip(0x2541800 + 2, "console.add_or_replace");  // signature byte
+    flip(0x22AAE30 + 3, "console.sprite_find");     // signature byte (add rcx,100h)
+    flip(0x1441994, "portrait_valid.sprite_database");
+    flip(0x1441999, "portrait_valid.sprite_find");
     check(wiring::first_failed_pin(text) == nullptr, "restored image passes again");
 }
 

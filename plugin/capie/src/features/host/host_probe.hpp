@@ -47,16 +47,16 @@ using core::uptr;
 
 /// @brief RVAs and offsets of the host chain (each one pinned in `host_pins.hpp`).
 namespace layout {
-inline constexpr uptr app_global = 0x33E3F88;           ///< CApplication* (RIP target of `app.global`).
-inline constexpr uptr vt_game_application = 0x279A328;  ///< CGameApplication primary vtable.
-inline constexpr uptr vt_session = 0x2BBA0C8;           ///< CSession vtable.
-inline constexpr uptr vt_proxy_server = 0x2BD15C8;      ///< Client backend.
-inline constexpr uptr vt_network_server = 0x2BD0EB0;    ///< MP host backend.
-inline constexpr uptr vt_dummy_server = 0x2BD0BC0;      ///< Local (single player) backend.
-inline constexpr uptr vt_human = 0x27A2E08;             ///< CHuman vtable.
+inline constexpr uptr app_global = 0x33EE488;           ///< CApplication* (RIP target of `app.global`).
+inline constexpr uptr vt_game_application = 0x27A1378;  ///< CGameApplication primary vtable.
+inline constexpr uptr vt_session = 0x2BC32E8;           ///< CSession vtable.
+inline constexpr uptr vt_proxy_server = 0x2BDA8C8;      ///< Client backend.
+inline constexpr uptr vt_network_server = 0x2BDA180;    ///< MP host backend.
+inline constexpr uptr vt_dummy_server = 0x2BD9E90;      ///< Local (single player) backend.
+inline constexpr uptr vt_human = 0x27A9E58;             ///< CHuman vtable.
 inline constexpr uptr gamestate_global = core::rva::gamestate_global;  ///< CGameState* (pinned by the name layer).
-inline constexpr uptr get_session = 0x17F910;        ///< CGameApplication::GetSession (`host.get_session`).
-inline constexpr uptr idler_get_session = 0xB90150;  ///< CInGameIdler session getter.
+inline constexpr uptr get_session = 0x17FB30;        ///< CGameApplication::GetSession (`host.get_session`).
+inline constexpr uptr idler_get_session = 0xB92190;  ///< CInGameIdler session getter.
 inline constexpr uptr slot_get_session = 0x88;       ///< Vtable slot of both session getters.
 
 inline constexpr uptr app_session = 0x380;            ///< `host.get_session`: mov rax,[rcx+380].

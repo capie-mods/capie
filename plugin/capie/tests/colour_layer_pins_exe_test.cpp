@@ -154,17 +154,17 @@ void mode_tests(const std::vector<unsigned char>& image) {
     namespace colour = capie::country::colour;
     for (const std::uint8_t mode : colour::colour_map_modes) {
         const std::size_t builder = builder_of(image, mode);
-        check(builder == 0xFBB830 || builder == 0xFBE460,
+        check(builder == 0xFBD580 || builder == 0xFC01B0,
               "marked mode " + std::to_string(mode) + " rebuilds through a colour builder (" + std::to_string(builder) + ")");
         check(mode != capie::core::value::continent_map_mode, "marked mode " + std::to_string(mode) + " is not the continent mode");
     }
-    check(builder_of(image, capie::core::value::political_map_mode) == 0xFBB830, "mode 0 -> the political builder");
-    check(builder_of(image, capie::core::value::claims_map_mode) == 0xFBE460, "mode 19 -> the claims builder");
-    check(builder_of(image, capie::core::value::continent_map_mode) == 0xFBD590, "mode 21 -> the continent builder");
+    check(builder_of(image, capie::core::value::political_map_mode) == 0xFBD580, "mode 0 -> the political builder");
+    check(builder_of(image, capie::core::value::claims_map_mode) == 0xFC01B0, "mode 19 -> the claims builder");
+    check(builder_of(image, capie::core::value::continent_map_mode) == 0xFBF2E0, "mode 21 -> the continent builder");
     for (unsigned mode = 0; mode < capie::core::value::map_mode_count; ++mode) {
         const bool marked = std::find(colour::colour_map_modes.begin(), colour::colour_map_modes.end(), mode) !=
                             colour::colour_map_modes.end();
-        check(!marked || builder_of(image, mode) != 0xFBD590, "no marked mode reaches the continent builder");
+        check(!marked || builder_of(image, mode) != 0xFBF2E0, "no marked mode reaches the continent builder");
     }
 }
 
@@ -194,31 +194,31 @@ void exe_tests(const char* path) {
               std::string("corrupt byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip(0x735CD0 + 20, "colour.map_colors");    // +F88 of the subject walk
-    flip(0xAB9CD0 + 9, "colour.refresh");        // map +8
-    flip(0x735D28 + 3, "getter.block_offset");   // +0x350
-    flip(0x75A530 + 3, "colors.layout");         // +0x20
-    flip(0x75A6FE + 2, "cosmetic.idler_slot");   // slot 0x2D8
-    flip(0xE8A388 + 2, "mark.mode0_dirty");      // +0x48
-    flip(0xFC2DF9 + 2, "update.mode_count");     // 23
-    flip(0x188E20 + 1, "idler.ingame_true");     // mov al,1
-    flip(0x753F49 + 3, "define.ui_target");      // +0x30
-    flip(0x75A709, "cosmetic.calls_map");
-    flip(0x75A715, "cosmetic.calls_refresh");
-    flip(0x753F2B, "define.ui_value");
-    flip(0x753F92, "define.hue");
-    flip(0x29EA628 + 0x2D8, "idler.ingame_slot");
-    flip(0xFBB579 + 2, "rebuild.mode_bound");               // 22
-    flip(0xFBB7CC, "rebuild.case_political");               // table entry of mode 0
-    flip(0xFBB7CC + (4 * 19), "rebuild.case_claims");       // table entry of mode 19
-    flip(0xFBB7CC + (4 * 21), "rebuild.case_continent");    // table entry of mode 21
-    flip(0xFBB5A5, "rebuild.political_builder");
-    flip(0xFBB6DF, "rebuild.claims_builder");
-    flip(0xFBB703, "rebuild.continent_builder");
-    flip(0xFBBD75, "political.calls_getter");
-    flip(0xFBE68B, "claims.calls_colour");
-    flip(0xFB7EB9, "claims_colour.calls_getter");
-    flip(0xFBDA20, "continent.log_format");
+    flip(0x736120 + 20, "colour.map_colors");    // +F88 of the subject walk
+    flip(0xABBD10 + 9, "colour.refresh");        // map +8
+    flip(0x736178 + 3, "getter.block_offset");   // +0x350
+    flip(0x75A980 + 3, "colors.layout");         // +0x20
+    flip(0x75AB4E + 2, "cosmetic.idler_slot");   // slot 0x2D8
+    flip(0xE8BF58 + 2, "mark.mode0_dirty");      // +0x48
+    flip(0xFC4B49 + 2, "update.mode_count");     // 23
+    flip(0x189040 + 1, "idler.ingame_true");     // mov al,1
+    flip(0x754399 + 3, "define.ui_target");      // +0x30
+    flip(0x75AB59, "cosmetic.calls_map");
+    flip(0x75AB65, "cosmetic.calls_refresh");
+    flip(0x75437B, "define.ui_value");
+    flip(0x7543E2, "define.hue");
+    flip(0x29F2088 + 0x2D8, "idler.ingame_slot");
+    flip(0xFBD2C9 + 2, "rebuild.mode_bound");               // 22
+    flip(0xFBD51C, "rebuild.case_political");               // table entry of mode 0
+    flip(0xFBD51C + (4 * 19), "rebuild.case_claims");       // table entry of mode 19
+    flip(0xFBD51C + (4 * 21), "rebuild.case_continent");    // table entry of mode 21
+    flip(0xFBD2F5, "rebuild.political_builder");
+    flip(0xFBD42F, "rebuild.claims_builder");
+    flip(0xFBD453, "rebuild.continent_builder");
+    flip(0xFBDAC5, "political.calls_getter");
+    flip(0xFC03DB, "claims.calls_colour");
+    flip(0xFB9C09, "claims_colour.calls_getter");
+    flip(0xFBF770, "continent.log_format");
     check(pins::first_failed_pin(text, memory, base) == nullptr, "restored image passes again");
     mode_tests(image);
 }

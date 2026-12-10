@@ -1,0 +1,703 @@
+{
+ "_doc": "Old (1.20.1.0) -> new (1.20.2.0) RVA of every pinned item, by pin id. Evidence: docs/research/port-1.20.2.0.md. Values come from the function-level old/new diff (tools/port/funcdiff.py), the anchors of locate.json and the RTTI lookups; caption.F8915 and caption.F7B47 were re-found by the strings politics_tab and parent_window_token, rebuild.case_* are the jump-table entries of the moved table (new table 0xFBD51C), host.get_machine_id is the padding byte before the moved function. Keys are the 1.7.x ids; off is empty.",
+ "signatures": {
+  "country.lookup_n": "0x24295B0",
+  "country.lookup_z": "0x24294D0",
+  "country.exists": "0x2427880",
+  "editor.bind": "0xBDCCD0",
+  "editor.tick": "0xBDF300",
+  "editor.key": "0x2378A40",
+  "editor.find_edit": "0x233D480",
+  "editor.find_instant": "0x233F000",
+  "editor.set_text": "0x237A300",
+  "editor.refresh_edit": "0x237C9D0",
+  "editor.wrapper": "0x237BF80",
+  "editor.dispatch": "0xBDD180",
+  "editor.ctor": "0x11D4C50",
+  "editor.execute": "0x11E6CA0",
+  "caption.E3A9A0": "0xE3FDA0",
+  "caption.BC1700": "0xBC5490",
+  "caption.12C4270": "0x12CB130",
+  "caption.12C42A0": "0x12CB160",
+  "caption.12C4F10": "0x12CBDD0",
+  "caption.12C4EE0": "0x12CBDA0",
+  "caption.12C3BC0": "0x12CAA80",
+  "caption.12C4B40": "0x12CBA00",
+  "caption.12C4BBB": "0x12CBA7B",
+  "caption.12C4D4F": "0x12CBC0F",
+  "caption.BB60F5": "0xBB9E85",
+  "caption.BBC182": "0xBBFF12",
+  "caption.BDB80E": "0xBDF59E",
+  "caption.BDB747": "0xBDF4D7",
+  "caption.BD8F66": "0xBDCCF6",
+  "caption.BD8F70": "0xBDCD00",
+  "caption.BDCE20": "0xBE0BB0",
+  "caption.BD9034": "0xBDCDC4",
+  "caption.BD9019": "0xBDCDA9",
+  "caption.BD90BE": "0xBDCE4E",
+  "caption.BD9111": "0xBDCEA1",
+  "caption.BDD136": "0xBE0EC6",
+  "caption.F8915": "0xF8AF3",
+  "caption.F7B47": "0xF7D25",
+  "focus.BDB5CE": "0xBDF35E",
+  "focus.BDB67B": "0xBDF40B",
+  "focus.BDB71F": "0xBDF4AF",
+  "flag.atlas_update": "0x12D4EE0",
+  "flag.load_country_flag": "0x12D48A0",
+  "flag.build_candidates": "0x1520F20",
+  "name.update_names": "0x75FCA0",
+  "name.build_name_key": "0x7361A0",
+  "name.set_variable_execute": "0x37E010",
+  "name.variable_find": "0xC1E0B0",
+  "name.variable_get": "0xC215D0",
+  "faction.get_name": "0xDFB840",
+  "faction.string_copy": "0x11F9C0",
+  "portrait.resolve": "0x14426A0",
+  "portrait.valid": "0x1441960",
+  "host.get_local_human": "0x1F1E00",
+  "host.get_session": "0x17FB30",
+  "host.get_machine_id": "0x149633F",
+  "host.session_init": "0x22CDA20",
+  "host.is_from_host": "0x22E2E00",
+  "console.add_or_replace": "0x2541800",
+  "console.string_assign": "0x12B670",
+  "console.singleton_create": "0x2541B20",
+  "console.dispatch": "0x2541C40",
+  "console.lookup": "0x25423A0",
+  "console.set_cosmetic_tag": "0x29A650",
+  "console.drop_cosmetic_tag": "0x26AFA0",
+  "console.eval_effect": "0x27B180",
+  "console.tag_parse": "0x116F010",
+  "console.country_of": "0xC0B430",
+  "console.country_set_cosmetic": "0x75A9B0",
+  "console.restore_device_objects": "0x2BA890",
+  "console.sprite_find": "0x22AAE30",
+  "colour.map_colors": "0x736120",
+  "colour.refresh": "0xABBD10",
+  "caption.163BBED": "0x164391D",
+  "focus.22BD4A0": "0x22C7390",
+  "focus.2371E00": "0x237C1E0",
+  "focus.2371E80": "0x237C260",
+  "focus.2379F30": "0x2384310",
+  "focus.22BD530": "0x22C7420",
+  "vp.province_name": "0xEF43D0",
+  "sprite.release": "0x2495A70",
+  "files.get_files": "0x256B140",
+  "portrait.path_entry": "0x1441B30"
+ },
+ "instruction_pins": {
+  "atlas.cosmetic_keys": "0x12D5480",
+  "atlas.cosmetic_key_qword": "0x12D5487",
+  "atlas.cosmetic_count": "0x12D514A",
+  "atlas.country_list": "0x12D5272",
+  "atlas.slot_is_list_index": "0x12D5279",
+  "load.cosmetic_argument": "0x12D490D",
+  "tag.index_is_int": "0xC0C543",
+  "country.variables": "0x58B19B",
+  "country.variables2": "0x58B462",
+  "scoped_variable.name_size": "0x58DB73",
+  "scoped_variable.name_data": "0x58DB79",
+  "scoped_variable.name_capacity": "0x58DB7D",
+  "set_variable.scoped_variable": "0x37E025",
+  "update_names.tag_argument": "0x760057",
+  "gamestate.countries": "0x1AF79B",
+  "gamestate.country_count": "0x1AF7A2",
+  "country_of.countries": "0xC0B547",
+  "faction.leader_first_member": "0x4CAC78",
+  "faction.member_count": "0xCBEE6F",
+  "ui.size_small_is_zero": "0xB9A287",
+  "ui.character_argument": "0xB9A2C8",
+  "ui.out_buffer": "0xB9A2D8",
+  "resolve.character_argument": "0x144272D",
+  "resolve.character_id": "0x1442749",
+  "valid.flag_byte": "0x1441966",
+  "valid.kind": "0x144196F",
+  "valid.name": "0x144198D",
+  "character.write_portraits": "0x10306B5",
+  "character.write_variables": "0x103093B",
+  "character.read_variables_token": "0x102F1DB",
+  "character.read_variables": "0x102F2F6",
+  "leader.politics": "0x7189B0",
+  "leader.ruling_party": "0x2FE7C7",
+  "leader.first_role": "0x12377D0",
+  "leader.deref": "0x1B6E30",
+  "leader.character": "0x2C1FA0",
+  "effect.civilian_large": "0x2FE844",
+  "session.is_server": "0x22CDA54",
+  "session.mode": "0x22CDA5A",
+  "session.machine_id_1": "0x22CDA62",
+  "session.backend": "0x22CDA76",
+  "lobby.session_is_server": "0x1D6D01F",
+  "gamestate.human_count": "0x1F1E21",
+  "gamestate.humans": "0x1F1E2F",
+  "human.machine_id": "0x1F1E3C",
+  "human.stride": "0x1F1E4D",
+  "human.name": "0x1A49B0B",
+  "human.ctor_machine_id": "0xC13FE3",
+  "entry.name": "0x25423E9",
+  "entry.alias_count": "0x25423FD",
+  "entry.aliases": "0x2542402",
+  "entry.stride": "0x254242D",
+  "console.entry_count": "0x25423C7",
+  "entry.flag": "0x2541D41",
+  "entry.action_present": "0x2541D61",
+  "entry.action": "0x2541E6A",
+  "entry.context": "0x2541E6F",
+  "argv.count": "0x2541D7F",
+  "result.message": "0x2541E84",
+  "console.gate_a": "0x2541C97",
+  "console.gate_c": "0x2541CAE",
+  "console.gate_b": "0x2541CC8",
+  "entry.alias_count_assign": "0x25419B3",
+  "entry.description": "0x25419AF",
+  "entry.action_assign": "0x25419F5",
+  "entry.context_assign": "0x2541A0A",
+  "entry.arg_name_count": "0x2541A11",
+  "entry.arg_name_slots": "0x25419F9",
+  "console.allocator": "0x25418C4",
+  "entry.size": "0x25418E7",
+  "country.cosmetic_tag": "0x75A9C9",
+  "set_cosmetic_tag.argc": "0x29A690",
+  "drop_cosmetic_tag.argc": "0x26AFF4",
+  "tick.window_desired": "0xBDF5E4",
+  "window_ctor.idler": "0xBDFCAA",
+  "window_ctor.model": "0xBDFCB1",
+  "window_ctor.manager": "0xBDFCB8",
+  "window_ctor.root_zero": "0xBDFCBF",
+  "window_ctor.parent_zero": "0xBDFCC8",
+  "window_ctor.parent_sg_zero": "0xBDFCCF",
+  "window_ctor.context": "0xBDFCD6",
+  "window_ctor.parent_seen": "0xBDFCEC",
+  "getter.block_offset": "0x736178",
+  "colors.layout": "0x75A980",
+  "cosmetic.idler_slot": "0x75AB4E",
+  "cosmetic.tag_argument": "0x75AB5D",
+  "refresh.map_manager": "0xABBD16",
+  "refresh.faction_copy": "0xABBD81",
+  "mark.modes": "0xE8BF30",
+  "mark.mode0_dirty": "0xE8BF58",
+  "update.mode_dirty": "0xFC4AD0",
+  "update.mode_count": "0xFC4B49",
+  "define.ui_target": "0x754399",
+  "define.map_target": "0x7543EB",
+  "rebuild.mode_bound": "0xFBD2C9",
+  "scope.state_id": "0xBE25F8",
+  "scope.set_state": "0x58406F",
+  "state.count": "0x3E9E3D",
+  "state.array": "0x3E9E48",
+  "state.province_count": "0xA2D46A",
+  "state.provinces": "0xA2D47B",
+  "province.vp_read": "0xA2D487",
+  "province.vp_write": "0xEF78A6",
+  "province.id": "0xEF3F0B",
+  "province.custom_name": "0xEF43E8",
+  "province.custom_string": "0xEF43EF",
+  "tls.thread_forbid": "0x14419F5",
+  "string.big_threshold": "0x14412FF",
+  "string.big_extra": "0x1441308",
+  "string.big_check": "0x1441317",
+  "sprite.lazy_flag": "0x22B1EF4",
+  "sprite.texture_id": "0x22B1F00",
+  "sprite.path_length": "0x22B1F0D",
+  "sprite.database": "0x22B1F1A",
+  "sprite.texmgr": "0x22B1F1E",
+  "sprite.options": "0x22B1F29",
+  "sprite.path": "0x22B1F3D",
+  "sprite.store_id": "0x22B1F49",
+  "sprite.store_texture": "0x22B1F59",
+  "sprite.store_size": "0x22B1FA9",
+  "sprite.release_nolock": "0x2495A9D",
+  "files.allocator_slot": "0x146AB8",
+  "files.array": "0x146ADE",
+  "files.depth": "0x146AD3",
+  "files.count": "0x146AED",
+  "files.stride": "0x146AF5",
+  "files.clears": "0x256B195",
+  "map.thunk": "0x22AAE30",
+  "map.bucket_count": "0xA8BFFA",
+  "map.buckets": "0xA8BFFD",
+  "map.node_object": "0xA8C020",
+  "map.sprite_name": "0xA8C026",
+  "map.node_next": "0xA8C054",
+  "scope.country_read": "0xBE3153",
+  "scope.country_write": "0x58302A",
+  "tag.text_array": "0xC0BFCA",
+  "idler.ingame_true": "0x189040",
+  "idler.default_false": "0x11D780",
+  "rebuild.case_political": "0xFBD51C",
+  "rebuild.case_claims": "0xFBD568",
+  "rebuild.case_continent": "0xFBD570",
+  "path.kind_one": "0x1441BBD",
+  "icon.stores_kind": "0x1441249",
+  "icon.kind_is_path": "0x1441281",
+  "icon.texmgr": "0x14412C6",
+  "icon.stores_handle": "0x14412EB",
+  "valid.kind_path": "0x1441972",
+  "valid.handle": "0x1441977"
+ },
+ "rip_pins": {
+  "variable_get.find": [
+   "0xC215EF",
+   "0xC215F3",
+   "variable_find"
+  ],
+  "update_names.build_name_key": [
+   "0x760063",
+   "0x760067",
+   "build_name_key"
+  ],
+  "scope.country_of": [
+   "0x58B197",
+   "0x58B19B",
+   "country_of"
+  ],
+  "gamestate.global": [
+   "0x1AF797",
+   "0x1AF79B",
+   "gamestate_global"
+  ],
+  "country_of.gamestate": [
+   "0xC0B52D",
+   "0xC0B531",
+   "gamestate_global"
+  ],
+  "faction.get_name_copy": [
+   "0xDFB859",
+   "0xDFB85D",
+   "string_copy"
+  ],
+  "load.calls_candidates": [
+   "0x12D491C",
+   "0x12D4920",
+   "build_flag_candidates"
+  ],
+  "incremental.calls_load": [
+   "0x12D5B31",
+   "0x12D5B35",
+   "load_country_flag"
+  ],
+  "threaded.calls_load": [
+   "0x12D27AF",
+   "0x12D27B3",
+   "load_country_flag"
+  ],
+  "ui.calls_resolve": [
+   "0xB9A2E1",
+   "0xB9A2E5",
+   "portrait_resolve"
+  ],
+  "ui.calls_valid": [
+   "0xB9A2EC",
+   "0xB9A2F0",
+   "portrait_valid"
+  ],
+  "leader.calls_politics": [
+   "0x2FE7C3",
+   "0x2FE7C7",
+   "country_politics_getter"
+  ],
+  "leader.calls_first_role": [
+   "0x2FE801",
+   "0x2FE805",
+   "party_first_leader_role"
+  ],
+  "leader.first_role_jumps": [
+   "0x12377DE",
+   "0x12377E2",
+   "pointer_load"
+  ],
+  "leader.calls_character": [
+   "0x2FE812",
+   "0x2FE816",
+   "role_character_getter"
+  ],
+  "effect.writes_portrait": [
+   "0x2FE850",
+   "0x2FE854",
+   "leader_portrait_write"
+  ],
+  "app.global": [
+   "0x19AE503",
+   "0x19AE507",
+   "app_global"
+  ],
+  "focus.manager_global": [
+   "0x2384316",
+   "0x238431A",
+   "manager_global"
+  ],
+  "console.singleton_store": [
+   "0x2541BC7",
+   "0x2541BCB",
+   "console_slot_rva"
+  ],
+  "console.singleton_store2": [
+   "0x2541BDE",
+   "0x2541BE2",
+   "console_slot_rva"
+  ],
+  "set_cosmetic_tag.assign": [
+   "0x29A6F5",
+   "0x29A6F9",
+   "string_assign_rva"
+  ],
+  "set_cosmetic_tag.tag_parse": [
+   "0x29A69F",
+   "0x29A6A3",
+   "tag_parse_rva"
+  ],
+  "set_cosmetic_tag.setter": [
+   "0x29A6BF",
+   "0x29A6C3",
+   "country_set_cosmetic_rva"
+  ],
+  "dispatch.gate_message": [
+   "0x2541CEF",
+   "0x2541CF3",
+   "gate_message_rva"
+  ],
+  "dispatch.lookup_after_gate": [
+   "0x2541D31",
+   "0x2541D35",
+   "lookup_rva"
+  ],
+  "restore_device_objects.add": [
+   "0x2BAA6F",
+   "0x2BAA73",
+   "add_or_replace_rva"
+  ],
+  "window_ctor.context_ctor_call": [
+   "0xBDFCE7",
+   "0xBDFCEB",
+   "window_context_ctor"
+  ],
+  "window_ctor.bind_call": [
+   "0xBDFD0E",
+   "0xBDFD12",
+   "window_bind"
+  ],
+  "cosmetic.calls_map": [
+   "0x75AB59",
+   "0x75AB5D",
+   "0xABBC30"
+  ],
+  "cosmetic.calls_refresh": [
+   "0x75AB65",
+   "0x75AB69",
+   "refresh_country_color"
+  ],
+  "refresh.calls_getter": [
+   "0xABBD7D",
+   "0xABBD81",
+   "country_map_colors"
+  ],
+  "cosmetic.idler_global": [
+   "0x75AB42",
+   "0x75AB46",
+   "current_idler"
+  ],
+  "map.global": [
+   "0xABBC33",
+   "0xABBC37",
+   "map_singleton"
+  ],
+  "define.ui_value": [
+   "0x75437B",
+   "0x75437F",
+   "define_ui_color_value"
+  ],
+  "define.ui_saturation": [
+   "0x754388",
+   "0x75438C",
+   "define_ui_color_saturation"
+  ],
+  "define.ui_hue": [
+   "0x754390",
+   "0x754394",
+   "define_ui_color_hue"
+  ],
+  "define.value": [
+   "0x7543CD",
+   "0x7543D1",
+   "define_color_value"
+  ],
+  "define.saturation": [
+   "0x7543DA",
+   "0x7543DE",
+   "define_color_saturation"
+  ],
+  "define.hue": [
+   "0x7543E2",
+   "0x7543E6",
+   "define_color_hue"
+  ],
+  "rebuild.political_builder": [
+   "0xFBD2F5",
+   "0xFBD2F9",
+   "0xFBD580"
+  ],
+  "rebuild.claims_builder": [
+   "0xFBD42F",
+   "0xFBD433",
+   "0xFC01B0"
+  ],
+  "rebuild.continent_builder": [
+   "0xFBD453",
+   "0xFBD457",
+   "0xFBF2E0"
+  ],
+  "political.calls_getter": [
+   "0xFBDAC5",
+   "0xFBDAC9",
+   "country_map_colors"
+  ],
+  "claims.calls_colour": [
+   "0xFC03DB",
+   "0xFC03DF",
+   "0xFB9AB0"
+  ],
+  "claims_colour.calls_getter": [
+   "0xFB9C09",
+   "0xFB9C0D",
+   "country_map_colors"
+  ],
+  "continent.log_format": [
+   "0xFBF770",
+   "0xFBF774",
+   "0x2A02468"
+  ],
+  "scope.calls_set_state": [
+   "0xBE2611",
+   "0xBE2615",
+   "scope_set_state"
+  ],
+  "tls.index": [
+   "0x14419CF",
+   "0x14419D3",
+   "tls_index"
+  ],
+  "string.calls_delete": [
+   "0x1441321",
+   "0x1441325",
+   "game_delete"
+  ],
+  "sprite.calls_add_texture": [
+   "0x22B1F45",
+   "0x22B1F49",
+   "texture_add"
+  ],
+  "sprite.calls_get_texture": [
+   "0x22B1F55",
+   "0x22B1F59",
+   "texture_get"
+  ],
+  "sprite.calls_texture_size": [
+   "0x22B1F73",
+   "0x22B1F77",
+   "texture_size"
+  ],
+  "sprite.database_global": [
+   "0x1441994",
+   "0x1441998",
+   "sprite_database_global"
+  ],
+  "sprite.calls_find": [
+   "0x1441999",
+   "0x144199D",
+   "sprite_find"
+  ],
+  "sprite.set_file_releases": [
+   "0x22B178D",
+   "0x22B1791",
+   "texture_release"
+  ],
+  "sprite.set_file_adds": [
+   "0x22B17B0",
+   "0x22B17B4",
+   "texture_add"
+  ],
+  "files.allocator": [
+   "0x146AB4",
+   "0x146AB8",
+   "gui_structural"
+  ],
+  "files.calls_get_files": [
+   "0x146AE4",
+   "0x146AE8",
+   "vfs_get_files"
+  ],
+  "map.thunk_jumps": [
+   "0x22AAE38",
+   "0x22AAE3C",
+   "sprite_map_find"
+  ],
+  "scope.calls_set_country": [
+   "0xBE3165",
+   "0xBE3169",
+   "scope_set_country"
+  ],
+  "path.calls_make_icon": [
+   "0x1441BC6",
+   "0x1441BCA",
+   "make_icon_entry"
+  ],
+  "icon.calls_add_texture": [
+   "0x14412DD",
+   "0x14412E1",
+   "texture_add"
+  ],
+  "icon.calls_get_texture": [
+   "0x14412E7",
+   "0x14412EB",
+   "texture_get"
+  ],
+  "portrait_valid.sprite_database": [
+   "0x1441994",
+   "0x1441998",
+   "sprite_database_rva"
+  ],
+  "portrait_valid.sprite_find": [
+   "0x1441999",
+   "0x144199D",
+   "sprite_find_rva"
+  ],
+  "set_cosmetic_tag.country_of": [
+   "0x29A6B3",
+   "0x29A6B7",
+   "country_of_rva"
+  ]
+ },
+ "rva": {
+  "loc_lookup_n": "0x24295B0",
+  "loc_lookup_z": "0x24294D0",
+  "loc_exists": "0x2427880",
+  "update_names": "0x75FCA0",
+  "build_name_key": "0x7361A0",
+  "set_variable_execute": "0x37E010",
+  "variable_find": "0xC1E0B0",
+  "variable_get": "0xC215D0",
+  "country_of": "0xC0B430",
+  "gamestate_global": "0x33EE030",
+  "faction_get_name": "0xDFB840",
+  "flag_atlas_update": "0x12D4EE0",
+  "load_country_flag": "0x12D48A0",
+  "build_flag_candidates": "0x1520F20",
+  "string_copy": "0x11F9C0",
+  "portrait_resolve": "0x14426A0",
+  "portrait_valid": "0x1441960",
+  "sprite_find": "0x22AAE30",
+  "sprite_database_global": "0x3511890",
+  "vt_character": "0x2A07970",
+  "country_politics_getter": "0x7189B0",
+  "party_first_leader_role": "0x12377D0",
+  "pointer_load": "0x1B6E30",
+  "role_character_getter": "0x2C1FA0",
+  "leader_portrait_write": "0x14438C0",
+  "portrait_path_entry": "0x1441B30",
+  "make_icon_entry": "0x1441220",
+  "texture_add": "0x2493150",
+  "texture_get": "0x2493BF0",
+  "game_delete": "0x25AA628",
+  "texture_size": "0x2493A20",
+  "texture_release": "0x2495A70",
+  "sprite_lazy_load": "0x22B1EE0",
+  "sprite_set_texture_file": "0x22B1730",
+  "vt_sprite_type": "0x2BC21A0",
+  "vfs_get_files": "0x256B140",
+  "sprite_map_find": "0xA8BFD0",
+  "scope_set_country": "0x583010",
+  "province_name": "0xEF43D0",
+  "scope_set_state": "0x584040",
+  "tls_index": "0x36A4458",
+  "vt_state": "0x29C12B8",
+  "vt_province": "0x29FAB68",
+  "country_map_colors": "0x736120",
+  "refresh_country_color": "0xABBD10",
+  "map_singleton": "0x33F81C8",
+  "current_idler": "0x33EE488",
+  "idler_in_game_true": "0x189040",
+  "idler_in_game_false": "0x11D780",
+  "define_color_hue": "0x33F6048",
+  "define_color_saturation": "0x33F60EC",
+  "define_color_value": "0x33F6174",
+  "define_ui_color_hue": "0x33F6210",
+  "define_ui_color_saturation": "0x33F6294",
+  "define_ui_color_value": "0x33F6340",
+  "vt_country_colors": "0x27AA608",
+  "vt_color": "0x27A1278",
+  "vt_country": "0x2870270",
+  "window_tick": "0xBDF300",
+  "window_bind": "0xBDCCD0",
+  "window_manager_rebuild": "0xBDF8B0",
+  "window_context_ctor": "0xBDBB40",
+  "window_dispatch": "0xBDD180",
+  "effect_ctor": "0x11D4C50",
+  "effect_execute": "0x11E6CA0",
+  "edit_key_handler": "0x2378A40",
+  "edit_key_wrapper": "0x237BF80",
+  "find_edit": "0x233D480",
+  "find_instant": "0x233F000",
+  "text_buffer_set": "0x237A300",
+  "edit_refresh": "0x237C9D0",
+  "request_view_refresh": "0xBC5490",
+  "observer_mark_dirty": "0x12CB130",
+  "observer_consume": "0x12CB160",
+  "idler_gui_getter": "0xE3FDA0",
+  "view_is_visible": "0x12CBDD0",
+  "view_get_root": "0x12CBDA0",
+  "observer_frame": "0x1625CA0",
+  "observer_refresh": "0x16289F0",
+  "observer_bind": "0x12CAA80",
+  "view_base_ctor": "0x12CBA00",
+  "focus_switch": "0x22C7390",
+  "edit_unfocus": "0x237C1E0",
+  "edit_focus": "0x237B9B0",
+  "receiver_release": "0x2384310",
+  "manager_release": "0x22C7420",
+  "focus_manager_rip_displacement": "0x2384316",
+  "focus_manager_rip_next": "0x238431A",
+  "vt_sg_model": "0x2A61BE8",
+  "vt_sg_manager": "0x29D79A8",
+  "vt_sg_context": "0x29D7950",
+  "vt_sg_root": "0x2BC8D80",
+  "vt_instant_text": "0x2BCA308",
+  "vt_edit": "0x2BCDED8",
+  "vt_text_buffer": "0x2BCE178",
+  "vt_edit_definition": "0x2BD57E8",
+  "vt_execute_effect": "0x2A1FE30",
+  "vt_politics_view": "0x2A5FD20",
+  "vt_politics_observer": "0x2A5FDD0",
+  "vt_ingame_idler": "0x29F2088",
+  "manager_global": "0x3511980",
+  "token_politics_tab": "0x29D7680",
+  "token_player_context": "0x2B3F0B0",
+  "gui_structural": "0x310D000"
+ },
+ "host": {
+  "app_global": "0x33EE488",
+  "vt_game_application": "0x27A1378",
+  "vt_session": "0x2BC32E8",
+  "vt_proxy_server": "0x2BDA8C8",
+  "vt_network_server": "0x2BDA180",
+  "vt_dummy_server": "0x2BD9E90",
+  "vt_human": "0x27A9E58",
+  "gamestate_global": "0x33EE030",
+  "ingame_idler_session_slot_target": "0xB92190"
+ },
+ "console": {
+  "console_slot_rva": "0x369FF00",
+  "add_or_replace_rva": "0x2541800",
+  "string_assign_rva": "0x12B670",
+  "set_cosmetic_tag_rva": "0x29A650",
+  "drop_cosmetic_tag_rva": "0x26AFA0",
+  "eval_effect_rva": "0x27B180",
+  "lookup_rva": "0x25423A0",
+  "country_set_cosmetic_rva": "0x75A9B0",
+  "gate_message_rva": "0x2C12B10",
+  "sprite_find_rva": "0x22AAE30",
+  "sprite_database_rva": "0x3511890",
+  "tag_parse_rva": "0x116F010",
+  "country_of_rva": "0xC0B430"
+ },
+ "off": {}
+}

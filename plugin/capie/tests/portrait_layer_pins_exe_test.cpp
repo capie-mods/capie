@@ -121,25 +121,25 @@ void exe_tests(const char* path) {
               std::string("corrupt byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip(0x143D800 + 5, "portrait.resolve");
-    flip(0x143CAC0 + 6, "portrait.valid");
-    flip(0xB98247 + 4, "ui.size_small_is_zero");      // [rsp+0x90]
-    flip(0xB98288 + 4, "ui.character_argument");      // [rsp+0x20]
-    flip(0x143D8A9 + 3, "resolve.character_id");      // +0x0C
-    flip(0x143CAED + 3, "valid.name");                // +0x08
-    flip(0x102E105 + 3, "character.write_portraits");  // +0x78
-    flip(0x102E38B + 3, "character.write_variables");  // +0xD8
-    flip(0x102CD46 + 3, "character.read_variables");   // +0xD8
-    flip(0x718560 + 3, "leader.politics");            // +0xF90
-    flip(0x2FE2E7 + 3, "leader.ruling_party");        // +0xD0
-    flip(0x1233DC0 + 2, "leader.first_role");         // +0x7C
-    flip(0x2C1AC0 + 3, "leader.character");           // +0x08
-    flip(0x2FE364 + 4, "effect.civilian_large");      // size 1
-    flip(0xB982A1, "ui.calls_resolve");
-    flip(0xB982AC, "ui.calls_valid");
-    flip(0x2FE2E3, "leader.calls_politics");
-    flip(0x1233DCE, "leader.first_role_jumps");
-    flip(0x2FE370, "effect.writes_portrait");
+    flip(0x14426A0 + 5, "portrait.resolve");
+    flip(0x1441960 + 6, "portrait.valid");
+    flip(0xB9A287 + 4, "ui.size_small_is_zero");      // [rsp+0x90]
+    flip(0xB9A2C8 + 4, "ui.character_argument");      // [rsp+0x20]
+    flip(0x1442749 + 3, "resolve.character_id");      // +0x0C
+    flip(0x144198D + 3, "valid.name");                // +0x08
+    flip(0x10306B5 + 3, "character.write_portraits");  // +0x78
+    flip(0x103093B + 3, "character.write_variables");  // +0xD8
+    flip(0x102F2F6 + 3, "character.read_variables");   // +0xD8
+    flip(0x7189B0 + 3, "leader.politics");            // +0xF90
+    flip(0x2FE7C7 + 3, "leader.ruling_party");        // +0xD0
+    flip(0x12377D0 + 2, "leader.first_role");         // +0x7C
+    flip(0x2C1FA0 + 3, "leader.character");           // +0x08
+    flip(0x2FE844 + 4, "effect.civilian_large");      // size 1
+    flip(0xB9A2E1, "ui.calls_resolve");
+    flip(0xB9A2EC, "ui.calls_valid");
+    flip(0x2FE7C3, "leader.calls_politics");
+    flip(0x12377DE, "leader.first_role_jumps");
+    flip(0x2FE850, "effect.writes_portrait");
     check(pins::first_failed_pin(text) == nullptr, "restored image passes again");
 
     // Format 2 path support (API level 9): its own switch.
@@ -152,17 +152,17 @@ void exe_tests(const char* path) {
               std::string("corrupt path byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip_path(0x143CC90 + 5, "portrait.path_entry");
-    flip_path(0x143CD1D + 1, "path.kind_one");          // kind 1
-    flip_path(0x143C3A9 + 2, "icon.stores_kind");       // +0x04
-    flip_path(0x143C3E1 + 2, "icon.kind_is_path");      // kind 1 loads
-    flip_path(0x143C426 + 3, "icon.texmgr");            // +0x170
-    flip_path(0x143C44B + 3, "icon.stores_handle");     // +0x28
-    flip_path(0x143CAD2 + 2, "valid.kind_path");        // kind 1
-    flip_path(0x143CAD7 + 3, "valid.handle");           // +0x28
-    flip_path(0x143CD26, "path.calls_make_icon");
-    flip_path(0x143C43D, "icon.calls_add_texture");
-    flip_path(0x143C447, "icon.calls_get_texture");
+    flip_path(0x1441B30 + 5, "portrait.path_entry");
+    flip_path(0x1441BBD + 1, "path.kind_one");          // kind 1
+    flip_path(0x1441249 + 2, "icon.stores_kind");       // +0x04
+    flip_path(0x1441281 + 2, "icon.kind_is_path");      // kind 1 loads
+    flip_path(0x14412C6 + 3, "icon.texmgr");            // +0x170
+    flip_path(0x14412EB + 3, "icon.stores_handle");     // +0x28
+    flip_path(0x1441972 + 2, "valid.kind_path");        // kind 1
+    flip_path(0x1441977 + 3, "valid.handle");           // +0x28
+    flip_path(0x1441BC6, "path.calls_make_icon");
+    flip_path(0x14412DD, "icon.calls_add_texture");
+    flip_path(0x14412E7, "icon.calls_get_texture");
     check(pins::first_failed_path_pin(text) == nullptr, "restored image passes the path pins again");
 }
 
