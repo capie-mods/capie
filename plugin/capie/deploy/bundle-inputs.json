@@ -1,20 +1,20 @@
 [
   {
     "name": "capie_core.dll",
-    "source": "plugin/build/capie-1.7.4/capie_core.dll",
-    "sha256": "579faf70cd145c4ff36468075dff2d79a33e6b7abadbe446907d8e4db0d8c340",
+    "source": "plugin/build/capie-1.7.5/capie_core.dll",
+    "sha256": "b00e2d0c035eb4e22a70f8c3f14e8b669e1efddb96d68451cc198190ef200473",
     "dll": true
   },
   {
     "name": "capie_editor.dll",
-    "source": "plugin/build/capie-1.7.4/capie_editor.dll",
-    "sha256": "95be78caae290a1d2a70ee11976a3ac078d891444523e01cfa70025aa737fdb4",
+    "source": "plugin/build/capie-1.7.5/capie_editor.dll",
+    "sha256": "52853887f836677f2f639562c175966add7f4e637640b5c9f6ea0539c1d929a1",
     "dll": true
   },
   {
     "name": "capie_injector.exe",
-    "source": "plugin/build/capie-1.7.4/capie_injector.exe",
-    "sha256": "a3a2cb2f810809904d8fb39c0a6f1a804ba227f6f40524c288b35723d29dca89",
+    "source": "plugin/build/capie-1.7.5/capie_injector.exe",
+    "sha256": "8c42aa11a53aff1459152ff3aa18495a4536f49ca7b09ace17aaa6916a013958",
     "dll": false
   }
 ]
