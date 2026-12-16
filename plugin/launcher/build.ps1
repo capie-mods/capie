@@ -33,7 +33,7 @@ Import-Module (Join-Path (Split-Path -Parent $PSScriptRoot) 'NativeBuild.psm1') 
 # --- Constants ---------------------------------------------------------------
 $script:LauncherExeName = 'RenameAnythingLauncher.exe'
 $script:LauncherTestExeName = 'launcher_test.exe'
-$script:GameSha256 = '7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf'
+$script:GameSha256 = 'd4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe'
 $script:CliTimeoutMilliseconds = 10000
 $script:LauncherFlags = @(
     '/nologo', '/O2', '/MT', '/W4', '/WX', '/utf-8', '/std:c++20', '/EHsc', '/DWIN32_LEAN_AND_MEAN', '/DNOMINMAX', '/DUNICODE', '/D_UNICODE'

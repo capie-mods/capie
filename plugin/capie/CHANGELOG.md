@@ -7,6 +7,26 @@ release notes, so write it for players and mod authors. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the version is `capie_release` in
 `src/core/game_build.hpp`.
 
+## [1.7.5] - 2026-12-16
+
+Update for Hearts of Iron IV 1.20.2.1. Nothing else changed: the script API is still level 9, and every
+mod that works with CAPIE 1.7.4 works without changes.
+
+### Changed
+
+- CAPIE now runs on HOI4 1.20.2.1 only (Steam, x64, `hoi4.exe` SHA-256 `D4584FDA…AB16FE`). On
+  1.20.2.0 it stays off and the game starts without it, as on any other unsupported build. Steam
+  updates the game automatically, so update CAPIE to 1.7.5 (run the installer again, or double-click
+  `Update CAPIE.bat`).
+- Every address, byte signature, structure offset, vtable and token value was compared with
+  1.20.2.0: the game's code that CAPIE uses is the same, only at other addresses, so every CAPIE
+  feature works as in 1.7.4. The details are in `docs/research/port-1.20.2.1.md`.
+- `CAPIE_BUILD` answers `1.7.5`; the build number sent as `capie_ver` is `10705`.
+
+### Fixed
+
+- CAPIE no longer refuses to start after the 1.20.2.1 game update.
+
 ## [1.7.4] - 2026-12-10
 
 Update for Hearts of Iron IV 1.20.2.0. Nothing else changed: the script API is still level 9, and every

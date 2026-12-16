@@ -37,8 +37,8 @@ inline constexpr core::InstructionPin source_instruction_pins[] = {
     {"files.depth", 0x146AD3, "44897c2420"},               // mov [rsp+20],r15d: fifth argument
     {"files.count", 0x146AED, "486344243c"},               // movsxd rax,[rsp+3C]: array +0xC = count
     {"files.stride", 0x146AF5, "49c1e606"},                // shl r14,6: 0x40-byte entries
-    {"files.clears", 0x256B195, "44896e0c"},               // mov [rsi+C],r13d: count reset
-    {"map.thunk", 0x22AAE30, "4881c100010000"},            // add rcx,100: the map inside the database
+    {"files.clears", 0x256B2A5, "44896e0c"},               // mov [rsi+C],r13d: count reset
+    {"map.thunk", 0x22AAF00, "4881c100010000"},            // add rcx,100: the map inside the database
     {"map.bucket_count", 0xA8BFFA, "f77304"},              // div dword [rbx+4]
     {"map.buckets", 0xA8BFFD, "488b5b08488b1cd3"},         // mov rbx,[rbx+8]; mov rbx,[rbx+rdx*8]
     {"map.node_object", 0xA8C020, "488b33"},               // mov rsi,[rbx]
@@ -53,7 +53,7 @@ inline constexpr core::InstructionPin source_instruction_pins[] = {
 inline constexpr core::RipPin source_target_pins[] = {
     {"files.allocator", 0x146AB4, 0x146AB8, core::rva::gui_structural},
     {"files.calls_get_files", 0x146AE4, 0x146AE8, core::rva::vfs_get_files},
-    {"map.thunk_jumps", 0x22AAE38, 0x22AAE3C, core::rva::sprite_map_find},
+    {"map.thunk_jumps", 0x22AAF08, 0x22AAF0C, core::rva::sprite_map_find},
     {"scope.calls_set_country", 0xBE3165, 0xBE3169, core::rva::scope_set_country},
 };
 

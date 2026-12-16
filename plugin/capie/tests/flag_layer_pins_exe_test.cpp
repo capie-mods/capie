@@ -113,17 +113,17 @@ void exe_tests(const char* path) {
               std::string("corrupt byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip(0x12D4EE0 + 5, "flag.atlas_update");
-    flip(0x12D48A0 + 6, "flag.load_country_flag");
-    flip(0x1520F20 + 9, "flag.build_candidates");
-    flip(0x12D5480 + 3, "atlas.cosmetic_keys");       // displacement 0xC0
-    flip(0x12D514A + 3, "atlas.cosmetic_count");      // displacement 0xCC
-    flip(0x12D5279 + 3, "atlas.slot_is_list_index");  // scale of the list index
-    flip(0x12D490D + 3, "load.cosmetic_argument");    // displacement 0x1488
+    flip(0x12D4F60 + 5, "flag.atlas_update");
+    flip(0x12D4920 + 6, "flag.load_country_flag");
+    flip(0x1520FA0 + 9, "flag.build_candidates");
+    flip(0x12D5500 + 3, "atlas.cosmetic_keys");       // displacement 0xC0
+    flip(0x12D51CA + 3, "atlas.cosmetic_count");      // displacement 0xCC
+    flip(0x12D52F9 + 3, "atlas.slot_is_list_index");  // scale of the list index
+    flip(0x12D498D + 3, "load.cosmetic_argument");    // displacement 0x1488
     flip(0xC0C543 + 1, "tag.index_is_int");
-    flip(0x12D491C, "load.calls_candidates");
-    flip(0x12D5B31, "incremental.calls_load");
-    flip(0x12D27AF, "threaded.calls_load");
+    flip(0x12D499C, "load.calls_candidates");
+    flip(0x12D5BB1, "incremental.calls_load");
+    flip(0x12D282F, "threaded.calls_load");
     check(pins::first_failed_pin(text) == nullptr, "restored image passes again");
 }
 

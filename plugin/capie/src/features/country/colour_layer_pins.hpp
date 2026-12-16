@@ -46,7 +46,7 @@ namespace capie::country::colour::pins {
 using core::uptr;
 
 /// @brief Jump table of the 23-way map-mode rebuild switch (int32 case RVAs, indexed by mode).
-inline constexpr uptr rebuild_mode_table = 0xFBD51C;
+inline constexpr uptr rebuild_mode_table = 0xFBD53C;
 /// @brief Bytes per entry of `rebuild_mode_table`.
 inline constexpr uptr rebuild_entry_bytes = 4;
 
@@ -68,21 +68,21 @@ inline constexpr core::InstructionPin instruction_pins[] = {
     {"cosmetic.tag_argument", 0x75AB5D, "488d5708"},                             // lea rdx,[rdi+8]
     {"refresh.map_manager", 0xABBD16, "488b4908"},                               // mov rcx,[rcx+8]
     {"refresh.faction_copy", 0xABBD81, "0f1040200f1183e0090000"},               // colour +20 -> faction +9E0
-    {"mark.modes", 0xE8BF30, "488b7930"},                                        // mov rdi,[rcx+30]
-    {"mark.mode0_dirty", 0xE8BF58, "c6404801"},                                  // mov byte [rax+48],1
-    {"update.mode_dirty", 0xFC4AD0, "41807c1e4800"},                             // cmp byte [r14+rbx+48],0
-    {"update.mode_count", 0xFC4B49, "83ff17"},                                   // cmp edi,23
+    {"mark.modes", 0xE8BF40, "488b7930"},                                        // mov rdi,[rcx+30]
+    {"mark.mode0_dirty", 0xE8BF68, "c6404801"},                                  // mov byte [rax+48],1
+    {"update.mode_dirty", 0xFC4AF0, "41807c1e4800"},                             // cmp byte [r14+rbx+48],0
+    {"update.mode_count", 0xFC4B69, "83ff17"},                                   // cmp edi,23
     {"idler.ingame_true", core::rva::idler_in_game_true, "b001c3"},              // CInGameIdler slot 2D8
     {"idler.default_false", core::rva::idler_in_game_false, "32c0c3"},           // base idler slot 2D8
     {"define.ui_target", 0x754399, "488d4b30"},                                  // lea rcx,[rbx+30]: color_ui
     {"define.map_target", 0x7543EB, "488d4b10"},                                 // lea rcx,[rbx+10]: color
-    {"rebuild.mode_bound", 0xFBD2C9, "83ff16"},                                  // cmp edi,22
+    {"rebuild.mode_bound", 0xFBD2E9, "83ff16"},                                  // cmp edi,22
     {"rebuild.case_political", rebuild_mode_table + (rebuild_entry_bytes * core::value::political_map_mode),
-     "e7d2fb00"},  // case of mode 0
+     "07d3fb00"},  // case of mode 0
     {"rebuild.case_claims", rebuild_mode_table + (rebuild_entry_bytes * core::value::claims_map_mode),
-     "21d4fb00"},  // case of mode 19
+     "41d4fb00"},  // case of mode 19
     {"rebuild.case_continent", rebuild_mode_table + (rebuild_entry_bytes * core::value::continent_map_mode),
-     "45d4fb00"},  // case of mode 21
+     "65d4fb00"},  // case of mode 21
 };
 
 /// @brief Call and data targets (rel32 / RIP displacement RVA, next instruction RVA, target RVA).
@@ -98,13 +98,13 @@ inline constexpr core::RipPin target_pins[] = {
     {"define.value", 0x7543CD, 0x7543D1, core::rva::define_color_value},
     {"define.saturation", 0x7543DA, 0x7543DE, core::rva::define_color_saturation},
     {"define.hue", 0x7543E2, 0x7543E6, core::rva::define_color_hue},
-    {"rebuild.political_builder", 0xFBD2F5, 0xFBD2F9, 0xFBD580},
-    {"rebuild.claims_builder", 0xFBD42F, 0xFBD433, 0xFC01B0},
-    {"rebuild.continent_builder", 0xFBD453, 0xFBD457, 0xFBF2E0},
-    {"political.calls_getter", 0xFBDAC5, 0xFBDAC9, core::rva::country_map_colors},
-    {"claims.calls_colour", 0xFC03DB, 0xFC03DF, 0xFB9AB0},
-    {"claims_colour.calls_getter", 0xFB9C09, 0xFB9C0D, core::rva::country_map_colors},
-    {"continent.log_format", 0xFBF770, 0xFBF774, 0x2A02468},
+    {"rebuild.political_builder", 0xFBD315, 0xFBD319, 0xFBD5A0},
+    {"rebuild.claims_builder", 0xFBD44F, 0xFBD453, 0xFC01D0},
+    {"rebuild.continent_builder", 0xFBD473, 0xFBD477, 0xFBF300},
+    {"political.calls_getter", 0xFBDAE5, 0xFBDAE9, core::rva::country_map_colors},
+    {"claims.calls_colour", 0xFC03FB, 0xFC03FF, 0xFB9AD0},
+    {"claims_colour.calls_getter", 0xFB9C29, 0xFB9C2D, core::rva::country_map_colors},
+    {"continent.log_format", 0xFBF790, 0xFBF794, 0x2A02468},
 };
 
 /// @brief Vtable slots (read at the image base: the file holds preferred-base pointers).

@@ -42,20 +42,20 @@ inline constexpr core::Signature signatures[] = {
 
 /// @brief Offsets and call shapes, pinned in the game's own instructions.
 inline constexpr core::InstructionPin instruction_pins[] = {
-    {"atlas.cosmetic_keys", 0x12D5480, "498b86c0000000"},     // mov rax,[r14+C0]
-    {"atlas.cosmetic_key_qword", 0x12D5487, "4a393cf8"},      // cmp [rax+r15*8],rdi (int64 per slot)
-    {"atlas.cosmetic_count", 0x12D514A, "413986cc000000"},    // cmp [r14+CC],eax (slot count)
-    {"atlas.country_list", 0x12D5272, "488b8010030000"},      // mov rax,[rax+310]
-    {"atlas.slot_is_list_index", 0x12D5279, "4e8b2cf8"},      // mov r13,[rax+r15*8]: slot r15 = list index
-    {"load.cosmetic_argument", 0x12D490D, "4c8d8688140000"},  // lea r8,[rsi+1488] before the candidate call
+    {"atlas.cosmetic_keys", 0x12D5500, "498b86c0000000"},     // mov rax,[r14+C0]
+    {"atlas.cosmetic_key_qword", 0x12D5507, "4a393cf8"},      // cmp [rax+r15*8],rdi (int64 per slot)
+    {"atlas.cosmetic_count", 0x12D51CA, "413986cc000000"},    // cmp [r14+CC],eax (slot count)
+    {"atlas.country_list", 0x12D52F2, "488b8010030000"},      // mov rax,[rax+310]
+    {"atlas.slot_is_list_index", 0x12D52F9, "4e8b2cf8"},      // mov r13,[rax+r15*8]: slot r15 = list index
+    {"load.cosmetic_argument", 0x12D498D, "4c8d8688140000"},  // lea r8,[rsi+1488] before the candidate call
     {"tag.index_is_int", 0xC0C543, "8b01"},                   // tag -> index: mov eax,[rcx]
 };
 
 /// @brief Call targets (rel32 displacement RVA, next instruction RVA, target RVA).
 inline constexpr core::RipPin target_pins[] = {
-    {"load.calls_candidates", 0x12D491C, 0x12D4920, core::rva::build_flag_candidates},
-    {"incremental.calls_load", 0x12D5B31, 0x12D5B35, core::rva::load_country_flag},
-    {"threaded.calls_load", 0x12D27AF, 0x12D27B3, core::rva::load_country_flag},
+    {"load.calls_candidates", 0x12D499C, 0x12D49A0, core::rva::build_flag_candidates},
+    {"incremental.calls_load", 0x12D5BB1, 0x12D5BB5, core::rva::load_country_flag},
+    {"threaded.calls_load", 0x12D282F, 0x12D2833, core::rva::load_country_flag},
 };
 
 /// @brief Expected table sizes.

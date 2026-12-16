@@ -23,11 +23,11 @@ namespace capie::core {
 namespace rva {
 // ---- Localisation (hooked by capie_core.dll) --------------------------------------------
 /// @brief `const char* lookup(const char* key, int length)`; FNV-1a lookup entry, hooked.
-inline constexpr std::uintptr_t loc_lookup_n = 0x24295B0;
+inline constexpr std::uintptr_t loc_lookup_n = 0x24296C0;
 /// @brief `const char* lookup(const char* key)`; NUL-terminated lookup entry, hooked.
-inline constexpr std::uintptr_t loc_lookup_z = 0x24294D0;
+inline constexpr std::uintptr_t loc_lookup_z = 0x24295E0;
 /// @brief `bool exists(const char* key)`; key-existence test, hooked.
-inline constexpr std::uintptr_t loc_exists = 0x2427880;
+inline constexpr std::uintptr_t loc_exists = 0x2427990;
 
 // ---- Country name layer (hooked or read by capie_core.dll) ------------------------------
 /// @brief `u64 CCountry_UpdateNames(CCountry*)`; recomputes the cached name/adjective/definite name, hooked.
@@ -47,19 +47,19 @@ inline constexpr std::uintptr_t gamestate_global = 0x33EE030;
 /// @brief `string* CFaction::GetName(faction*, string* out)`: +0x18 text, else template name; hooked.
 inline constexpr std::uintptr_t faction_get_name = 0xDFB840;
 /// @brief `u64 UpdateFlagAtlas(atlas*, gfx*)`: per-frame key check and reload of one flag atlas; hooked.
-inline constexpr std::uintptr_t flag_atlas_update = 0x12D4EE0;
+inline constexpr std::uintptr_t flag_atlas_update = 0x12D4F60;
 /// @brief `int LoadCountryFlag(atlas*, country*, dst*, int, int, int, int, void*)`: one atlas slot; hooked.
-inline constexpr std::uintptr_t load_country_flag = 0x12D48A0;
+inline constexpr std::uintptr_t load_country_flag = 0x12D4920;
 /// @brief `vector* BuildFlagCandidates(vector* out, const string* tag, const string* cosmetic, group*)`; hooked.
-inline constexpr std::uintptr_t build_flag_candidates = 0x1520F20;
+inline constexpr std::uintptr_t build_flag_candidates = 0x1520FA0;
 /// @brief `string* string_copy(string* out, const string* source)` (MSVC copy-construct on the game heap); called.
 inline constexpr std::uintptr_t string_copy = 0x11F9C0;
 /// @brief `entry* ResolvePortrait(map*, entry* out, int type, int size, character*, const char* fallback)`; hooked.
-inline constexpr std::uintptr_t portrait_resolve = 0x14426A0;
+inline constexpr std::uintptr_t portrait_resolve = 0x1442720;
 /// @brief `bool PortraitEntryValid(const entry*)` (sprite exists for kind 0); called by the portrait hook.
-inline constexpr std::uintptr_t portrait_valid = 0x1441960;
+inline constexpr std::uintptr_t portrait_valid = 0x14419E0;
 /// @brief `sprite* FindSprite(database*, const string* name)`; called by the console (sprite check).
-inline constexpr std::uintptr_t sprite_find = 0x22AAE30;
+inline constexpr std::uintptr_t sprite_find = 0x22AAF00;
 /// @brief Global pointer to the sprite database (read by `PortraitEntryValid`).
 inline constexpr std::uintptr_t sprite_database_global = 0x3511890;
 /// @brief `CCharacter` primary vtable (hierarchy CCharacter, CReferenceObject, CPersistent).
@@ -67,38 +67,38 @@ inline constexpr std::uintptr_t vt_character = 0x2A07970;
 /// @brief `politics* GetPolitics(country*)`: `mov rax,[rcx+F90]; ret`; pinned, never called.
 inline constexpr std::uintptr_t country_politics_getter = 0x7189B0;
 /// @brief First leader role of a party (count +7C, roles +70); pinned, never called.
-inline constexpr std::uintptr_t party_first_leader_role = 0x12377D0;
+inline constexpr std::uintptr_t party_first_leader_role = 0x1237850;
 /// @brief `mov rax,[rcx]; ret`, the tail jump of `party_first_leader_role`; pinned, never called.
 inline constexpr std::uintptr_t pointer_load = 0x1B6E30;
 /// @brief Character of a leader role: `mov rax,[rcx+8]; ret`; pinned, never called.
 inline constexpr std::uintptr_t role_character_getter = 0x2C1FA0;
 /// @brief Portrait write of `set_country_leader_portrait` (civilian, large); pinned, never called.
-inline constexpr std::uintptr_t leader_portrait_write = 0x14438C0;
+inline constexpr std::uintptr_t leader_portrait_write = 0x1443940;
 /// @brief `entry* PathPortraitEntry(entry* out, const string* path, bool warn, bool flag)`: always kind 1,
 /// loads the texture at once; called by the portrait layer for format 2 paths (logic thread).
-inline constexpr std::uintptr_t portrait_path_entry = 0x1441B30;
+inline constexpr std::uintptr_t portrait_path_entry = 0x1441BB0;
 /// @brief `entry* MakeIconEntry(entry* out, int kind, string&& name, bool flag)`: the texture load of a
 /// kind-1 entry; pinned (the builder's tail call), never called.
-inline constexpr std::uintptr_t make_icon_entry = 0x1441220;
+inline constexpr std::uintptr_t make_icon_entry = 0x14412A0;
 /// @brief `int AddTexture(texmgr*, const string* path, const options*, bool load_now)`; pinned, never called.
-inline constexpr std::uintptr_t texture_add = 0x2493150;
+inline constexpr std::uintptr_t texture_add = 0x2493260;
 /// @brief `texture* GetTexture(texmgr*, int id)`; pinned, never called.
-inline constexpr std::uintptr_t texture_get = 0x2493BF0;
+inline constexpr std::uintptr_t texture_get = 0x2493D00;
 /// @brief `void operator delete(void*, size_t)` of the game's CRT (jump thunk); called to free game strings.
-inline constexpr std::uintptr_t game_delete = 0x25AA628;
+inline constexpr std::uintptr_t game_delete = 0x25AA738;
 /// @brief `int* TextureSize(texmgr*, int out[2], int id)`: width and height of a texture; called (spikes).
-inline constexpr std::uintptr_t texture_size = 0x2493A20;
+inline constexpr std::uintptr_t texture_size = 0x2493B30;
 /// @brief `void ReleaseTexture(texmgr*, int id)`: takes the AddTexture mutex, drops one reference; called (spikes).
-inline constexpr std::uintptr_t texture_release = 0x2495A70;
+inline constexpr std::uintptr_t texture_release = 0x2495B80;
 /// @brief `CSpriteType` lazy texture loader (writes +0x1A0, +0x170, +0xA4); pinned, never called.
-inline constexpr std::uintptr_t sprite_lazy_load = 0x22B1EE0;
+inline constexpr std::uintptr_t sprite_lazy_load = 0x22B1FB0;
 /// @brief `CSpriteType::SetTextureFile` (release, AddTexture, GetTexture, TextureSize); pinned, never called.
-inline constexpr std::uintptr_t sprite_set_texture_file = 0x22B1730;
+inline constexpr std::uintptr_t sprite_set_texture_file = 0x22B1800;
 /// @brief `CSpriteType` vtable (RTTI-checked; a slot sprite must have it).
 inline constexpr std::uintptr_t vt_sprite_type = 0x2BC21A0;
 /// @brief `void GetFiles(const char* dir, CArray* out, const char* ends_with, const char* contains, int depth)`:
 /// the VFS listing (honours `replace_path`); called by the flag and portrait catalogs (UI thread).
-inline constexpr std::uintptr_t vfs_get_files = 0x256B140;
+inline constexpr std::uintptr_t vfs_get_files = 0x256B250;
 /// @brief Sprite map lookup the FindSprite thunk jumps to (map at database +0x100); pinned, never called.
 inline constexpr std::uintptr_t sprite_map_find = 0xA8BFD0;
 /// @brief `void ScopeSetCountry(scope*, const tag*, bool)`: writes the scope's country at +0x8; pinned.
@@ -106,7 +106,7 @@ inline constexpr std::uintptr_t scope_set_country = 0x583010;
 
 // ---- State/VP view (API level 9; read and called by capie_editor.dll) -------------------------
 /// @brief `string* ProvinceName(province*, string* out, bool* is_vp)`: custom name, else VP name; called.
-inline constexpr std::uintptr_t province_name = 0xEF43D0;
+inline constexpr std::uintptr_t province_name = 0xEF43F0;
 /// @brief `void ScopeSetState(scope*, int state_id, bool)`: writes the scope's state id at +0xA8; pinned.
 inline constexpr std::uintptr_t scope_set_state = 0x584040;
 /// @brief The game's `_tls_index` (static TLS slot of hoi4.exe); read for `ThreadForbidCount`.
@@ -164,59 +164,59 @@ inline constexpr std::uintptr_t window_context_ctor = 0xBDBB40;
 /// @brief `void Dispatch(context*, selector*)`; button click to effect dispatch, hooked.
 inline constexpr std::uintptr_t window_dispatch = 0xBDD180;
 /// @brief `CExecuteScriptedWindowEffect` constructor, hooked to substitute the record view.
-inline constexpr std::uintptr_t effect_ctor = 0x11D4C50;
+inline constexpr std::uintptr_t effect_ctor = 0x11D4C80;
 /// @brief `CExecuteScriptedWindowEffect::Execute` (`vt_execute_effect` slot 0x50), hooked (debug flavor).
-inline constexpr std::uintptr_t effect_execute = 0x11E6CA0;
+inline constexpr std::uintptr_t effect_execute = 0x11E6CD0;
 /// @brief CEditBox text-buffer key handler (subobject +0x80), hooked (debug flavor).
-inline constexpr std::uintptr_t edit_key_handler = 0x2378A40;
+inline constexpr std::uintptr_t edit_key_handler = 0x2378B20;
 /// @brief CEditBox primary key wrapper (vtable slot +0x10), hooked (debug flavor).
-inline constexpr std::uintptr_t edit_key_wrapper = 0x237BF80;
+inline constexpr std::uintptr_t edit_key_wrapper = 0x237C060;
 /// @brief `widget* FindEdit(root*, const string*, bool, bool)`; called.
-inline constexpr std::uintptr_t find_edit = 0x233D480;
+inline constexpr std::uintptr_t find_edit = 0x233D560;
 /// @brief `widget* FindInstantText(root*, const string*, bool, bool)`; called.
-inline constexpr std::uintptr_t find_instant = 0x233F000;
+inline constexpr std::uintptr_t find_instant = 0x233F0E0;
 /// @brief `void SetText(textbuffer*, const string*)` SSO thunk; called.
-inline constexpr std::uintptr_t text_buffer_set = 0x237A300;
+inline constexpr std::uintptr_t text_buffer_set = 0x237A3E0;
 /// @brief `void Refresh(CEditBox*)`; native edit-box refresh after SetText; called.
-inline constexpr std::uintptr_t edit_refresh = 0x237C9D0;
+inline constexpr std::uintptr_t edit_refresh = 0x237CAB0;
 
 // ---- Caption refresh chain ----------------------------------------------------------------
 /// @brief `void RequestViewRefresh(gui*, int index)`; the only caption call.
 inline constexpr std::uintptr_t request_view_refresh = 0xBC5490;
 /// @brief `mov byte [rcx+14],1; ret` (observer dirty mark); pinned, never called.
-inline constexpr std::uintptr_t observer_mark_dirty = 0x12CB130;
+inline constexpr std::uintptr_t observer_mark_dirty = 0x12CB1B0;
 /// @brief Frame-loop consumer: observer slot 0x48 then clears dirty; pinned, never called.
-inline constexpr std::uintptr_t observer_consume = 0x12CB160;
+inline constexpr std::uintptr_t observer_consume = 0x12CB1E0;
 /// @brief `mov rax,[rcx+6B8]; ret` (idler slot B8 getter); pinned, its semantics are read directly.
 inline constexpr std::uintptr_t idler_gui_getter = 0xE3FDA0;
 /// @brief Politics view visibility (primary slot 0x28); pinned.
-inline constexpr std::uintptr_t view_is_visible = 0x12CBDD0;
+inline constexpr std::uintptr_t view_is_visible = 0x12CBE50;
 /// @brief Politics view root getter `[rcx+5F8]`; pinned.
-inline constexpr std::uintptr_t view_get_root = 0x12CBDA0;
+inline constexpr std::uintptr_t view_get_root = 0x12CBE20;
 /// @brief Politics observer slot 0x38; pinned.
-inline constexpr std::uintptr_t observer_frame = 0x1625CA0;
+inline constexpr std::uintptr_t observer_frame = 0x1625D20;
 /// @brief Politics observer slot 0x48 (leader and party writers); pinned.
-inline constexpr std::uintptr_t observer_refresh = 0x16289F0;
+inline constexpr std::uintptr_t observer_refresh = 0x1628A70;
 /// @brief Politics observer bind: `[observer+8] = gui`, `[observer+14] = 0`; pinned, never called.
-inline constexpr std::uintptr_t observer_bind = 0x12CAA80;
+inline constexpr std::uintptr_t observer_bind = 0x12CAB00;
 /// @brief Politics view base constructor (stores the idler and the view root); pinned, never called.
-inline constexpr std::uintptr_t view_base_ctor = 0x12CBA00;
+inline constexpr std::uintptr_t view_base_ctor = 0x12CBA80;
 
 // ---- Focus release chain -------------------------------------------------------------------
 /// @brief `void FocusSwitch(manager*, widget*)`; called with `nullptr` once per politics hide.
-inline constexpr std::uintptr_t focus_switch = 0x22C7390;
+inline constexpr std::uintptr_t focus_switch = 0x22C7460;
 /// @brief CEditBox unfocus (vtable slot 0xC8); pinned.
-inline constexpr std::uintptr_t edit_unfocus = 0x237C1E0;
+inline constexpr std::uintptr_t edit_unfocus = 0x237C2C0;
 /// @brief CEditBox focus (vtable slot 0xC0); pinned.
-inline constexpr std::uintptr_t edit_focus = 0x237B9B0;
+inline constexpr std::uintptr_t edit_focus = 0x237BA90;
 /// @brief Receiver release thunk: `mov rdx,rcx; mov rcx,[manager_global]; jmp manager_release`; pinned.
-inline constexpr std::uintptr_t receiver_release = 0x2384310;
+inline constexpr std::uintptr_t receiver_release = 0x23843F0;
 /// @brief Manager release: releases `[manager+210]` and zeroes it; pinned, never called.
-inline constexpr std::uintptr_t manager_release = 0x22C7420;
+inline constexpr std::uintptr_t manager_release = 0x22C74F0;
 /// @brief RVA of the displacement of `mov rcx,[rip+disp]` in the receiver release thunk (`focus_release` chain).
-inline constexpr std::uintptr_t focus_manager_rip_displacement = 0x2384316;
+inline constexpr std::uintptr_t focus_manager_rip_displacement = 0x23843F6;
 /// @brief RVA of the instruction after that `mov` (RIP base).
-inline constexpr std::uintptr_t focus_manager_rip_next = 0x238431A;
+inline constexpr std::uintptr_t focus_manager_rip_next = 0x23843FA;
 
 // ---- Vtables (.rdata) -----------------------------------------------------------------------
 /// @brief Scripted GUI model, `CScriptedWindowTemplate` (runtime-proven by the render bridge, RTTI-checked).

@@ -48,15 +48,15 @@ inline constexpr core::InstructionPin instruction_pins[] = {
     {"ui.size_small_is_zero", 0xB9A287, "83bc249000000000"},         // cmp dword [rsp+90],0 (0 -> GFX_idea_unknown)
     {"ui.character_argument", 0xB9A2C8, "48897c2420"},               // mov [rsp+20],rdi: 5th argument = character
     {"ui.out_buffer", 0xB9A2D8, "488d542430"},                       // lea rdx,[rsp+30]: caller's entry buffer
-    {"resolve.character_argument", 0x144272D, "488b5d77"},           // mov rbx,[rbp+77]: 5th argument
-    {"resolve.character_id", 0x1442749, "448b430c"},                 // mov r8d,[rbx+0C]: character id
-    {"valid.flag_byte", 0x1441966, "803900"},                        // cmp byte [rcx],0
-    {"valid.kind", 0x144196F, "8b4104"},                             // mov eax,[rcx+4]
-    {"valid.name", 0x144198D, "488d5108"},                           // lea rdx,[rcx+8]: sprite name
-    {"character.write_portraits", 0x10306B5, "4c8d4678ba294c0000"},  // lea r8,[rsi+78]; mov edx,4C29
-    {"character.write_variables", 0x103093B, "4c8d86d8000000ba4a2a0000"},         // lea r8,[rsi+D8]; mov edx,2A4A
-    {"character.read_variables_token", 0x102F1DB, "4181f84a2a0000"},              // cmp r8d,2A4A
-    {"character.read_variables", 0x102F2F6, "498d97d8000000"},                    // lea rdx,[r15+D8]
+    {"resolve.character_argument", 0x14427AD, "488b5d77"},           // mov rbx,[rbp+77]: 5th argument
+    {"resolve.character_id", 0x14427C9, "448b430c"},                 // mov r8d,[rbx+0C]: character id
+    {"valid.flag_byte", 0x14419E6, "803900"},                        // cmp byte [rcx],0
+    {"valid.kind", 0x14419EF, "8b4104"},                             // mov eax,[rcx+4]
+    {"valid.name", 0x1441A0D, "488d5108"},                           // lea rdx,[rcx+8]: sprite name
+    {"character.write_portraits", 0x10306D5, "4c8d4678ba294c0000"},  // lea r8,[rsi+78]; mov edx,4C29
+    {"character.write_variables", 0x103095B, "4c8d86d8000000ba4a2a0000"},         // lea r8,[rsi+D8]; mov edx,2A4A
+    {"character.read_variables_token", 0x102F1FB, "4181f84a2a0000"},              // cmp r8d,2A4A
+    {"character.read_variables", 0x102F316, "498d97d8000000"},                    // lea rdx,[r15+D8]
     {"leader.politics", core::rva::country_politics_getter, "488b81900f0000c3"},  // mov rax,[rcx+F90]; ret
     {"leader.ruling_party", 0x2FE7C7, "488b80d0000000"},                          // mov rax,[rax+D0]
     {"leader.first_role", core::rva::party_first_leader_role, "83797c00750333c0c3488b4970"},  // count +7C, roles +70
@@ -71,7 +71,7 @@ inline constexpr core::RipPin target_pins[] = {
     {"ui.calls_valid", 0xB9A2EC, 0xB9A2F0, core::rva::portrait_valid},
     {"leader.calls_politics", 0x2FE7C3, 0x2FE7C7, core::rva::country_politics_getter},
     {"leader.calls_first_role", 0x2FE801, 0x2FE805, core::rva::party_first_leader_role},
-    {"leader.first_role_jumps", 0x12377DE, 0x12377E2, core::rva::pointer_load},
+    {"leader.first_role_jumps", 0x123785E, 0x1237862, core::rva::pointer_load},
     {"leader.calls_character", 0x2FE812, 0x2FE816, core::rva::role_character_getter},
     {"effect.writes_portrait", 0x2FE850, 0x2FE854, core::rva::leader_portrait_write},
 };
@@ -95,20 +95,20 @@ inline constexpr core::Signature path_signatures[] = {
 
 /// @brief The builder makes kind 1 through MakeIconEntry, which loads the texture and stores the handle.
 inline constexpr core::InstructionPin path_instruction_pins[] = {
-    {"path.kind_one", 0x1441BBD, "ba01000000"},           // mov edx,1: kind 1
-    {"icon.stores_kind", 0x1441249, "895104"},            // mov [rcx+4],edx
-    {"icon.kind_is_path", 0x1441281, "83fa01"},           // cmp edx,1: only kind 1 loads
-    {"icon.texmgr", 0x14412C6, "488b9870010000"},         // mov rbx,[rax+170]: sprite db texture manager
-    {"icon.stores_handle", 0x14412EB, "49894628"},        // mov [r14+28],rax: texture handle
-    {"valid.kind_path", 0x1441972, "83f801"},             // cmp eax,1
-    {"valid.handle", 0x1441977, "4883792800"},            // cmp qword [rcx+28],0: kind 1 valid iff handle
+    {"path.kind_one", 0x1441C3D, "ba01000000"},           // mov edx,1: kind 1
+    {"icon.stores_kind", 0x14412C9, "895104"},            // mov [rcx+4],edx
+    {"icon.kind_is_path", 0x1441301, "83fa01"},           // cmp edx,1: only kind 1 loads
+    {"icon.texmgr", 0x1441346, "488b9870010000"},         // mov rbx,[rax+170]: sprite db texture manager
+    {"icon.stores_handle", 0x144136B, "49894628"},        // mov [r14+28],rax: texture handle
+    {"valid.kind_path", 0x14419F2, "83f801"},             // cmp eax,1
+    {"valid.handle", 0x14419F7, "4883792800"},            // cmp qword [rcx+28],0: kind 1 valid iff handle
 };
 
 /// @brief Call targets of the path support.
 inline constexpr core::RipPin path_target_pins[] = {
-    {"path.calls_make_icon", 0x1441BC6, 0x1441BCA, core::rva::make_icon_entry},
-    {"icon.calls_add_texture", 0x14412DD, 0x14412E1, core::rva::texture_add},
-    {"icon.calls_get_texture", 0x14412E7, 0x14412EB, core::rva::texture_get},
+    {"path.calls_make_icon", 0x1441C46, 0x1441C4A, core::rva::make_icon_entry},
+    {"icon.calls_add_texture", 0x144135D, 0x1441361, core::rva::texture_add},
+    {"icon.calls_get_texture", 0x1441367, 0x144136B, core::rva::texture_get},
 };
 
 /// @brief Expected path signatures.

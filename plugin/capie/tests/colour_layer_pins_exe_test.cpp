@@ -154,17 +154,17 @@ void mode_tests(const std::vector<unsigned char>& image) {
     namespace colour = capie::country::colour;
     for (const std::uint8_t mode : colour::colour_map_modes) {
         const std::size_t builder = builder_of(image, mode);
-        check(builder == 0xFBD580 || builder == 0xFC01B0,
+        check(builder == 0xFBD5A0 || builder == 0xFC01D0,
               "marked mode " + std::to_string(mode) + " rebuilds through a colour builder (" + std::to_string(builder) + ")");
         check(mode != capie::core::value::continent_map_mode, "marked mode " + std::to_string(mode) + " is not the continent mode");
     }
-    check(builder_of(image, capie::core::value::political_map_mode) == 0xFBD580, "mode 0 -> the political builder");
-    check(builder_of(image, capie::core::value::claims_map_mode) == 0xFC01B0, "mode 19 -> the claims builder");
-    check(builder_of(image, capie::core::value::continent_map_mode) == 0xFBF2E0, "mode 21 -> the continent builder");
+    check(builder_of(image, capie::core::value::political_map_mode) == 0xFBD5A0, "mode 0 -> the political builder");
+    check(builder_of(image, capie::core::value::claims_map_mode) == 0xFC01D0, "mode 19 -> the claims builder");
+    check(builder_of(image, capie::core::value::continent_map_mode) == 0xFBF300, "mode 21 -> the continent builder");
     for (unsigned mode = 0; mode < capie::core::value::map_mode_count; ++mode) {
         const bool marked = std::find(colour::colour_map_modes.begin(), colour::colour_map_modes.end(), mode) !=
                             colour::colour_map_modes.end();
-        check(!marked || builder_of(image, mode) != 0xFBF2E0, "no marked mode reaches the continent builder");
+        check(!marked || builder_of(image, mode) != 0xFBF300, "no marked mode reaches the continent builder");
     }
 }
 
@@ -199,8 +199,8 @@ void exe_tests(const char* path) {
     flip(0x736178 + 3, "getter.block_offset");   // +0x350
     flip(0x75A980 + 3, "colors.layout");         // +0x20
     flip(0x75AB4E + 2, "cosmetic.idler_slot");   // slot 0x2D8
-    flip(0xE8BF58 + 2, "mark.mode0_dirty");      // +0x48
-    flip(0xFC4B49 + 2, "update.mode_count");     // 23
+    flip(0xE8BF68 + 2, "mark.mode0_dirty");      // +0x48
+    flip(0xFC4B69 + 2, "update.mode_count");     // 23
     flip(0x189040 + 1, "idler.ingame_true");     // mov al,1
     flip(0x754399 + 3, "define.ui_target");      // +0x30
     flip(0x75AB59, "cosmetic.calls_map");
@@ -208,17 +208,17 @@ void exe_tests(const char* path) {
     flip(0x75437B, "define.ui_value");
     flip(0x7543E2, "define.hue");
     flip(0x29F2088 + 0x2D8, "idler.ingame_slot");
-    flip(0xFBD2C9 + 2, "rebuild.mode_bound");               // 22
-    flip(0xFBD51C, "rebuild.case_political");               // table entry of mode 0
-    flip(0xFBD51C + (4 * 19), "rebuild.case_claims");       // table entry of mode 19
-    flip(0xFBD51C + (4 * 21), "rebuild.case_continent");    // table entry of mode 21
-    flip(0xFBD2F5, "rebuild.political_builder");
-    flip(0xFBD42F, "rebuild.claims_builder");
-    flip(0xFBD453, "rebuild.continent_builder");
-    flip(0xFBDAC5, "political.calls_getter");
-    flip(0xFC03DB, "claims.calls_colour");
-    flip(0xFB9C09, "claims_colour.calls_getter");
-    flip(0xFBF770, "continent.log_format");
+    flip(0xFBD2E9 + 2, "rebuild.mode_bound");               // 22
+    flip(0xFBD53C, "rebuild.case_political");               // table entry of mode 0
+    flip(0xFBD53C + (4 * 19), "rebuild.case_claims");       // table entry of mode 19
+    flip(0xFBD53C + (4 * 21), "rebuild.case_continent");    // table entry of mode 21
+    flip(0xFBD315, "rebuild.political_builder");
+    flip(0xFBD44F, "rebuild.claims_builder");
+    flip(0xFBD473, "rebuild.continent_builder");
+    flip(0xFBDAE5, "political.calls_getter");
+    flip(0xFC03FB, "claims.calls_colour");
+    flip(0xFB9C29, "claims_colour.calls_getter");
+    flip(0xFBF790, "continent.log_format");
     check(pins::first_failed_pin(text, memory, base) == nullptr, "restored image passes again");
     mode_tests(image);
 }

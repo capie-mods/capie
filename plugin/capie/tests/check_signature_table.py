@@ -1,8 +1,8 @@
-"""Compare the CAPIE signature table with the accepted 1.20.2.0 table.
+"""Compare the CAPIE signature table with the accepted 1.20.2.1 table.
 
-The accepted table is ``tools/port/accepted-1.20.2.0.json``, pinned by SHA-256 (2E95C8D5...).
-It was generated from ``hoi4.exe`` 1.20.2.0 (SHA-256 7C0BE4EA...) by ``tools/port/gen_tables.py``
-during the port documented in ``docs/research/port-1.20.2.0.md`` (method: ``port-1.19.4.0.md``):
+The accepted table is ``tools/port/accepted-1.20.2.1.json``, pinned by SHA-256 (669C6FE6...).
+It was generated from ``hoi4.exe`` 1.20.2.1 (SHA-256 D4584FDA...) by ``tools/port/gen_tables.py``
+during the port documented in ``docs/research/port-1.20.2.1.md`` (method: ``port-1.19.4.0.md``):
 whole instructions, the same RIP/rel32 fields masked as in the 1.19.3.0 table, unique in ``.text``
 and free of DIR64 relocations. Every entry's id, RVA,
 length, bytes and wildcard positions are compared with
@@ -32,13 +32,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 """Repository root."""
 
-ACCEPTED = "tools/port/accepted-1.20.2.0.json"
+ACCEPTED = "tools/port/accepted-1.20.2.1.json"
 """Accepted table, repository-relative."""
 
-ACCEPTED_SHA256 = "2e95c8d541a8e6487318df7c5ab0e4274609f8ebb9a2720f96a4b981cca79d49"
+ACCEPTED_SHA256 = "669c6fe68ba778b3823804fe4b7d5fd76b1c758679e1b6bfb7c2c799787f431d"
 """Pinned SHA-256 of the accepted table."""
 
-GAME_EXE_SHA256 = "7c0be4eabf7dff4b9f0196850587325668f383180ae27a6d50623ce307683ecf"
+GAME_EXE_SHA256 = "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe"
 """The executable the accepted table was generated from (must match game_build.hpp)."""
 
 TABLE = REPO / "plugin/capie/src/core/signature_table.hpp"

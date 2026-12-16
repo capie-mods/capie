@@ -8,7 +8,7 @@
  * the first mismatch, with the code of the group (20, 21 or 22).
  *
  * `tests/check_signature_table.py` compares every entry with the accepted table of the pinned
- * build (`tools/port/accepted-1.20.2.0.json`) and fails on any difference in RVA, length or
+ * build (`tools/port/accepted-1.20.2.1.json`) and fails on any difference in RVA, length or
  * bytes; `signature_exe_test.exe` checks every entry against the EXE file.
  *
  * Evidence rules (RE findings 1.1 and 6.1): each run starts and ends on an instruction
@@ -44,7 +44,7 @@ inline constexpr Signature editor_signatures[] = {
      "48895c2410555657415641574881ec20010000440fb6f2488bd9488d512833ff4885c9480f44d741b902000000",
      "Tick void(window*,char)"},
     {"editor.key", SignatureGroup::editor_hook, rva::edit_key_handler,
-     "48895c240848896c241048897424205741544155415641574883ec40488bda488bf9488bcae86681f4ff",
+     "48895c240848896c241048897424205741544155415641574883ec40488bda488bf9488bcae85681f4ff",
      "text-buffer key handler (edit+80 subobject)"},
     {"editor.find_edit", SignatureGroup::editor_callee, rva::find_edit,
      "48895c241048896c241856574154415641574883ec60450fb6e1450fb6f04c8bfa488be94881c1f01300000f10020f29442430",
@@ -53,7 +53,7 @@ inline constexpr Signature editor_signatures[] = {
      "48895c241048896c241856574154415641574883ec60450fb6e1450fb6f04c8bfa488be94881c180130000",
      "FindInstantText: CInstantTextBox name map +1380"},
     {"editor.set_text", SignatureGroup::editor_callee, rva::text_buffer_set,
-     "48837a180f7603488b12e901000000cc48895c2410574883ec40488bd90f57c00f11442420660f6f0d83b78400",
+     "48837a180f7603488b12e901000000cc48895c2410574883ec40488bd90f57c00f11442420660f6f0da3b68400",
      "SetText SSO thunk (capacity > 15 -> heap pointer)"},
     {"editor.refresh_edit", SignatureGroup::editor_callee, rva::edit_refresh,
      "48895c2410488974241855574156488d6c24b94881ecd0000000488bf9c74567000000004883b9b0010000000f84950300004883e980e885bfffff",
@@ -68,7 +68,7 @@ inline constexpr Signature editor_signatures[] = {
      "48895c241848894c240855565741544155415641574883ec600f297424504d8bf1498bf8488bf24c8be9",
      "CExecuteScriptedWindowEffect ctor"},
     {"editor.execute", SignatureGroup::editor_hook, rva::effect_execute,
-     "48895c240848896c2410488974241857415641574883ec604c8bf1e8201192ff498d5678488bc8e8b47d92ff4c8bf84885c0",
+     "48895c240848896c2410488974241857415641574883ec604c8bf1e8f01092ff498d5678488bc8e8847d92ff4c8bf84885c0",
      "Execute void(command*): `vt_execute_effect` slot 50, whole-instruction 50-byte prefix"},
 };
 
@@ -77,7 +77,7 @@ inline constexpr Signature caption_signatures[] = {
     {"caption.E3A9A0", SignatureGroup::caption, rva::idler_gui_getter, "488b81b8060000c3",
      "idler slot B8 getter returns [idler+6B8]"},
     {"caption.BC1700", SignatureGroup::caption, rva::request_view_refresh,
-     "4883ec2883fa1774404863c248895c2420488d1cc1488b8bc80000004885c97423488b01ff502884c07419488b8bc80000004883c130488b5c24204883c428e95c5c7000488b5c24204883c428c3",
+     "4883ec2883fa1774404863c248895c2420488d1cc1488b8bc80000004885c97423488b01ff502884c07419488b8bc80000004883c130488b5c24204883c428e9dc5c7000488b5c24204883c428c3",
      "void(gui,int) index!=23, gui+C8+8i, view slot28, tail MarkDirty(view+30)"},
     {"caption.12C4270", SignatureGroup::caption, rva::observer_mark_dirty, "c6411401c3",
      "observer+14=1 (view+44 dirty)"},
@@ -88,19 +88,19 @@ inline constexpr Signature caption_signatures[] = {
      "politics view visibility (slot28) reads view+5F8"},
     {"caption.12C4EE0", SignatureGroup::caption, rva::view_get_root, "488b81f8050000c3", "view root = [view+5F8]"},
     {"caption.12C3BC0", SignatureGroup::caption, rva::observer_bind,
-     "40534883ec20488d059320760148895108488901488bd944894110c6411400e85c050000",
+     "40534883ec20488d051320760148895108488901488bd944894110c6411400e85c050000",
      "observer bind: [obs+8]=rdx, [obs+14]=0"},
     {"caption.12C4B40", SignatureGroup::caption, rva::view_base_ctor,
      "48895c2410488974241848897c242048894c24085541564157488d6c24b04881ec50010000498bf94d8bf84c8bf2488bf1498379180f76034d8b09488b47104c894d80",
      "view base ctor prologue: rsi=param_4, rdi=param_3, r14=param_2, r15=this"},
-    {"caption.12C4BBB", SignatureGroup::caption, 0x12CBA7B, "448b8590000000498bd7488d4e30e8f2efffff90",
+    {"caption.12C4BBB", SignatureGroup::caption, 0x12CBAFB, "448b8590000000498bd7488d4e30e8f2efffff90",
      "observer bind(view+30, param_3=gui)"},
-    {"caption.12C4D4F", SignatureGroup::caption, 0x12CBC0F, "4c89b6f005000048899ef8050000",
+    {"caption.12C4D4F", SignatureGroup::caption, 0x12CBC8F, "4c89b6f005000048899ef8050000",
      "view+5F0=param_2, view+5F8 init"},
     {"caption.BB60F5", SignatureGroup::caption, 0xBB9E85,
-     "4c8bc6488b9680010000488bc8e8c95ba600eb03498bc748898628010000", "politics ctor(gui+180, gui); gui+128=view"},
+     "4c8bc6488b9680010000488bc8e8495ca600eb03498bc748898628010000", "politics ctor(gui+180, gui); gui+128=view"},
     {"caption.BBC182", SignatureGroup::caption, 0xBBFF12,
-     "488d9fc80000000f1f8000000000488b0b4885c9740f4438614474094883c130e829b270004883c3084883ed0175df",
+     "488d9fc80000000f1f8000000000488b0b4885c9740f4438614474094883c130e8a9b270004883c3084883ed0175df",
      "frame loop consumes view+44 via ConsumeObserver(view+30)"},
     {"caption.BDB80E", SignatureGroup::caption, 0xBDF59E, "488b8be0000000488b01ff90b8000000488bc8",
      "tick: window+E0 idler, vslot B8 -> gui"},
@@ -122,15 +122,15 @@ inline constexpr Signature caption_signatures[] = {
     {"caption.BD9111", SignatureGroup::caption, 0xBDCEA1, "4883bf00010000000f858a000000488b164883c25048837a1000747c",
      "bind: parent_window_window length model+60"},
     {"caption.BDD136", SignatureGroup::caption, 0xBE0EC6,
-     "ba0c000000488b0848895918488bcfe846d7fdff488bc8e8beae6e004c8d4518c74518b23a0000488d55c8488bd8488d4e70e8039effff",
+     "ba0c000000488b0848895918488bcfe846d7fdff488bc8e83eaf6e004c8d4518c74518b23a0000488d55c8488bd8488d4e70e8039effff",
      "token 3AB2 -> GetRoot(GetView(gui,12))"},
     {"caption.F8915", SignatureGroup::caption, 0xF8AF3,
-     "8b1587eb8d02488b8c2450af0100e8faae05004c8d05cb22a8028b10488d0d3a6c3e03e8858f4502",
+     "8b1587eb8d02488b8c2450af0100e8faae05004c8d05cb22a8028b10488d0d3a6c3e03e895904502",
      "politics_tab literal <- DWORD of `token_politics_tab`"},
     {"caption.F7B47", SignatureGroup::caption, 0xF7D25,
-     "8b153173a402488b8c2460ad0100e8c8bc05004c8d05b926a8028b10488d0d98683e03e8539d4502",
+     "8b153173a402488b8c2460ad0100e8c8bc05004c8d05b926a8028b10488d0d98683e03e8639e4502",
      "parent_window_token literal <- DWORD of its token table (=3A6E)"},
-    {"caption.163BBED", SignatureGroup::caption, 0x164391D, "8b86c00000004189452ce9d6090000",
+    {"caption.163BBED", SignatureGroup::caption, 0x164399D, "8b86c00000004189452ce9d6090000",
      "parser copies token to model+2C"},
 };
 
@@ -141,9 +141,9 @@ inline constexpr Signature focus_signatures[] = {
      "focus switch: old->C8, [m+138]=new, new->C0 if non-null (whole function)"},
     {"focus.2371E00", SignatureGroup::focus, rva::edit_unfocus,
      "48895c2408574883ec200fb68181020000488bd924fe888181020000a8207415", "edit unfocus: clear +281 bit0"},
-    {"focus.2371E80", SignatureGroup::focus, 0x237C260, "488d8ba0010000488b5c24304883c4205fe99a800000",
+    {"focus.2371E80", SignatureGroup::focus, 0x237C340, "488d8ba0010000488b5c24304883c4205fe99a800000",
      "edit unfocus tail: receiver release(edit+1A0)"},
-    {"focus.2379F30", SignatureGroup::focus, rva::receiver_release, "488bd1488b0d66d61801e90131f4ff",
+    {"focus.2379F30", SignatureGroup::focus, rva::receiver_release, "488bd1488b0d86d51801e9f130f4ff",
      "receiver release via the focus manager global"},
     {"focus.22BD530", SignatureGroup::focus, rva::manager_release,
      "40534883ec204883b91002000000488bd97419e8e83f0000488bc8488b10ff523048c78310020000000000004883c4205bc3",

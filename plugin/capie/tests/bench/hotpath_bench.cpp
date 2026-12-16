@@ -185,9 +185,9 @@ int main() {
     auto* img = reinterpret_cast<unsigned char*>(image_base);
     put(img, 0x29D7680, std::uint32_t{0x3AB2});
     put(img, 0x2B3F0B0, std::uint32_t{0x3A70});
-    put(img, 0x2A5FD20 + 0x28, image_base + 0x12CBDD0);
-    put(img, 0x2A5FDD0 + 0x38, image_base + 0x1625CA0);
-    put(img, 0x2A5FDD0 + 0x48, image_base + 0x16289F0);
+    put(img, 0x2A5FD20 + 0x28, image_base + 0x12CBE50);
+    put(img, 0x2A5FDD0 + 0x38, image_base + 0x1625D20);
+    put(img, 0x2A5FDD0 + 0x48, image_base + 0x1628A70);
     put(img, 0x29F2088 + 0xB8, image_base + 0xE3FDA0);
     put(w->idler.data(), 0, image_base + 0x29F2088);
     put(w->idler.data(), 0x6B8, static_cast<void*>(w->gui.data()));

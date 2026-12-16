@@ -117,7 +117,7 @@ void exe_tests(const char* path) {
               std::string("corrupt byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip(0xEF43D0 + 5, "vp.province_name", true);
+    flip(0xEF43F0 + 5, "vp.province_name", true);
     flip(0xBE25F8 + 2, "scope.state_id", true);          // +0x468
     flip(0x58406F + 2, "scope.set_state", true);         // +0xA8
     flip(0x3E9E3D + 2, "state.count", true);             // +0x2D4
@@ -125,35 +125,35 @@ void exe_tests(const char* path) {
     flip(0xA2D46A + 2, "state.province_count", true);    // +0x24
     flip(0xA2D47B + 3, "state.provinces", true);         // +0x18
     flip(0xA2D487 + 3, "province.vp_read", true);        // +0x38
-    flip(0xEF78A6 + 2, "province.vp_write", true);       // +0x38
-    flip(0xEF3F0B + 2, "province.id", true);             // +0xA4
-    flip(0xEF43E8 + 3, "province.custom_name", true);    // +0x50
-    flip(0xEF43EF + 3, "province.custom_string", true);  // +0x40
-    flip(0x14419F5 + 1, "tls.thread_forbid", true);      // +0x10
-    flip(0x14412FF + 3, "string.big_threshold", true);
-    flip(0x1441308 + 3, "string.big_extra", true);
-    flip(0x1441317 + 3, "string.big_check", true);
+    flip(0xEF78C6 + 2, "province.vp_write", true);       // +0x38
+    flip(0xEF3F2B + 2, "province.id", true);             // +0xA4
+    flip(0xEF4408 + 3, "province.custom_name", true);    // +0x50
+    flip(0xEF440F + 3, "province.custom_string", true);  // +0x40
+    flip(0x1441A75 + 1, "tls.thread_forbid", true);      // +0x10
+    flip(0x144137F + 3, "string.big_threshold", true);
+    flip(0x1441388 + 3, "string.big_extra", true);
+    flip(0x1441397 + 3, "string.big_check", true);
     flip(0xBE2611, "scope.calls_set_state", true);
-    flip(0x14419CF, "tls.index", true);
-    flip(0x1441321, "string.calls_delete", true);
-    flip(0x2495A70 + 5, "sprite.release", false);
-    flip(0x22B1EF4 + 2, "sprite.lazy_flag", false);      // +0x1D3
-    flip(0x22B1F00 + 2, "sprite.texture_id", false);     // +0x1A0
-    flip(0x22B1F1A + 3, "sprite.database", false);       // +0x48
-    flip(0x22B1F1E + 3, "sprite.texmgr", false);         // +0x170
-    flip(0x22B1F29 + 4, "sprite.options", false);
-    flip(0x22B1F3D + 3, "sprite.path", false);           // +0x70
-    flip(0x22B1F49 + 2, "sprite.store_id", false);
-    flip(0x22B1F59 + 3, "sprite.store_texture", false);
-    flip(0x22B1FA9 + 3, "sprite.store_size", false);     // +0xA4
-    flip(0x2495A9D + 1, "sprite.release_nolock", false);
-    flip(0x22B1F45, "sprite.calls_add_texture", false);
-    flip(0x22B1F55, "sprite.calls_get_texture", false);
-    flip(0x22B1F73, "sprite.calls_texture_size", false);
-    flip(0x1441994, "sprite.database_global", false);
-    flip(0x1441999, "sprite.calls_find", false);
-    flip(0x22B178D, "sprite.set_file_releases", false);
-    flip(0x22B17B0, "sprite.set_file_adds", false);
+    flip(0x1441A4F, "tls.index", true);
+    flip(0x14413A1, "string.calls_delete", true);
+    flip(0x2495B80 + 5, "sprite.release", false);
+    flip(0x22B1FC4 + 2, "sprite.lazy_flag", false);      // +0x1D3
+    flip(0x22B1FD0 + 2, "sprite.texture_id", false);     // +0x1A0
+    flip(0x22B1FEA + 3, "sprite.database", false);       // +0x48
+    flip(0x22B1FEE + 3, "sprite.texmgr", false);         // +0x170
+    flip(0x22B1FF9 + 4, "sprite.options", false);
+    flip(0x22B200D + 3, "sprite.path", false);           // +0x70
+    flip(0x22B2019 + 2, "sprite.store_id", false);
+    flip(0x22B2029 + 3, "sprite.store_texture", false);
+    flip(0x22B2079 + 3, "sprite.store_size", false);     // +0xA4
+    flip(0x2495BAD + 1, "sprite.release_nolock", false);
+    flip(0x22B2015, "sprite.calls_add_texture", false);
+    flip(0x22B2025, "sprite.calls_get_texture", false);
+    flip(0x22B2043, "sprite.calls_texture_size", false);
+    flip(0x1441A14, "sprite.database_global", false);
+    flip(0x1441A19, "sprite.calls_find", false);
+    flip(0x22B185D, "sprite.set_file_releases", false);
+    flip(0x22B1880, "sprite.set_file_adds", false);
     failed = pins::first_failed_source_pin(text);
     check(failed == nullptr, std::string("all source pins pass; first failure: ") + (failed ? failed : "none"));
     const auto flip_source = [&](std::size_t rva, const char* expected) {
@@ -163,14 +163,14 @@ void exe_tests(const char* path) {
               std::string("corrupt source byte at ") + std::to_string(rva) + " -> " + (result ? result : "none"));
         image[rva] ^= 0x01U;
     };
-    flip_source(0x256B140 + 5, "files.get_files");
+    flip_source(0x256B250 + 5, "files.get_files");
     flip_source(0x146AB8 + 4, "files.allocator_slot");   // +0x10 of the array
     flip_source(0x146ADE + 4, "files.array");
     flip_source(0x146AD3 + 4, "files.depth");
     flip_source(0x146AED + 4, "files.count");            // +0xC
     flip_source(0x146AF5 + 3, "files.stride");           // 0x40
-    flip_source(0x256B195 + 3, "files.clears");
-    flip_source(0x22AAE30 + 4, "map.thunk");             // +0x100
+    flip_source(0x256B2A5 + 3, "files.clears");
+    flip_source(0x22AAF00 + 4, "map.thunk");             // +0x100
     flip_source(0xA8BFFA + 2, "map.bucket_count");       // +0x4
     flip_source(0xA8BFFD + 3, "map.buckets");            // +0x8
     flip_source(0xA8C020 + 2, "map.node_object");
@@ -181,7 +181,7 @@ void exe_tests(const char* path) {
     flip_source(0xC0BFCA + 10, "tag.text_array");        // +0x358
     flip_source(0x146AB4, "files.allocator");
     flip_source(0x146AE4, "files.calls_get_files");
-    flip_source(0x22AAE38, "map.thunk_jumps");
+    flip_source(0x22AAF08, "map.thunk_jumps");
     flip_source(0xBE3165, "scope.calls_set_country");
     check(pins::first_failed_vp_pin(text) == nullptr && pins::first_failed_sprite_pin(text) == nullptr &&
           pins::first_failed_source_pin(text) == nullptr,

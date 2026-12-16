@@ -142,20 +142,20 @@ void exe_tests(const char* path) {
     };
     flip(0x1F1E00 + 33 + 3, "host.get_local_human");  // displacement 0x104 inside the signature
     flip(0x17FB30 + 3, "host.get_session");           // displacement 0x380
-    flip(0x149633F + 3, "host.get_machine_id");        // displacement 0x84
-    flip(0x22CDA20 + 2, "host.session_init");
-    flip(0x22E2E00 + 3, "host.is_from_host");  // host machine id 1
-    flip(0x22CDA54 + 2, "session.is_server");
-    flip(0x22CDA5A + 3, "session.mode");
-    flip(0x22CDA62 + 6, "session.machine_id_1");
-    flip(0x22CDA76 + 3, "session.backend");
-    flip(0x1D6D01F + 8, "lobby.session_is_server");
+    flip(0x14963BF + 3, "host.get_machine_id");        // displacement 0x84
+    flip(0x22CDB00 + 2, "host.session_init");
+    flip(0x22E2EE0 + 3, "host.is_from_host");  // host machine id 1
+    flip(0x22CDB34 + 2, "session.is_server");
+    flip(0x22CDB3A + 3, "session.mode");
+    flip(0x22CDB42 + 6, "session.machine_id_1");
+    flip(0x22CDB56 + 3, "session.backend");
+    flip(0x1D6D0EF + 8, "lobby.session_is_server");
     flip(0x1F1E2F + 3, "gamestate.humans");
     flip(0x1F1E3C + 3, "human.machine_id");
     flip(0x1F1E4D + 3, "human.stride");
-    flip(0x1A49B0B + 3, "human.name");
+    flip(0x1A49B8B + 3, "human.name");
     flip(0xC13FE3 + 3, "human.ctor_machine_id");
-    flip(0x19AE503, "app.global");
+    flip(0x19AE583, "app.global");
     flip(0x27A1378 + 0x88, "app.get_session_slot");
     flip(0x29F2088 + 0x88, "ingame_idler.session_slot");
     check(pins::first_failed_pin(text, memory, base) == nullptr, "restored image passes again");
