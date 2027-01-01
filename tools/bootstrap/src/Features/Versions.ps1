@@ -78,7 +78,7 @@ function Get-RaReleaseList {
     foreach ($rel in @($data)) {
         if ($null -eq $rel -or [bool]$rel.draft) { continue }
         $version = ([string]$rel.tag_name).TrimStart($script:RaReleaseTagPrefix)
-        if ($version -notmatch $script:RaVersionPattern) { continue }
+        if ($version -cnotmatch $script:RaVersionPattern) { continue }
         $assets = @{}
         foreach ($a in @($rel.assets)) { if ($a) { $assets[[string]$a.name] = [string]$a.browser_download_url } }
         $signed = $true

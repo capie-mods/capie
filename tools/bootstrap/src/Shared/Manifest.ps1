@@ -20,7 +20,7 @@ function Test-RaSha256Text {
     [CmdletBinding()]
     [OutputType([bool])]
     param([Parameter(Position = 0)][AllowNull()][AllowEmptyString()][string]$Value)
-    return ($Value -match $script:RaSha256Pattern)
+    return ($Value -cmatch $script:RaSha256Pattern)
 }
 
 function Test-RaManifest {
@@ -44,15 +44,15 @@ function Test-RaManifest {
     [CmdletBinding()]
     [OutputType([void])]
     param([Parameter(Mandatory, Position = 0)][System.Collections.IDictionary]$Manifest)
-    if ($Manifest.Version -notmatch $script:RaVersionPattern) { throw 'Release manifest: invalid version.' }
+    if ($Manifest.Version -cnotmatch $script:RaVersionPattern) { throw 'Release manifest: invalid version.' }
     if (-not (Test-RaSha256Text $Manifest.ZipSha256)) {
         throw 'Pinned release manifest is not configured (ZipSha256 placeholder). No release is published for this script yet; refusing to install.'
     }
-    if ($Manifest.ZipName -notmatch $script:RaZipNamePattern) { throw 'Release manifest: invalid ZIP name.' }
+    if ($Manifest.ZipName -cnotmatch $script:RaZipNamePattern) { throw 'Release manifest: invalid ZIP name.' }
     if ($Manifest.Files.Count -lt 1) { throw 'Release manifest: no files.' }
     foreach ($k in $Manifest.Files.Keys) {
         if (-not (Test-RaSha256Text $Manifest.Files[$k])) { throw "Release manifest: bad hash for $k" }
-        if ($k -notmatch $script:RaManifestPathPattern -or $k -match $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
+        if ($k -cnotmatch $script:RaManifestPathPattern -or $k -cmatch $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
     }
     if (-not $Manifest.Files.Contains($script:RaLauncherExeName)) { throw 'Release manifest: launcher missing.' }
     if (-not $Manifest.Contains('SupportedGameSha256')) { $Manifest['SupportedGameSha256'] = @() }
@@ -68,12 +68,12 @@ function Test-RaManifest {
     $proxy = $Manifest.Proxy
     if ($null -eq $proxy) { return }
     # Optional separate proxy asset (CAPIE 1.6.1+): its own ZIP, only for -LoadMethod Proxy.
-    if ($proxy.ZipName -notmatch $script:RaZipNamePattern -or $proxy.ZipName -ieq $Manifest.ZipName) { throw 'Release manifest: invalid proxy ZIP name.' }
+    if ($proxy.ZipName -cnotmatch $script:RaZipNamePattern -or [string]::Equals([string]$proxy.ZipName, [string]$Manifest.ZipName, [StringComparison]::OrdinalIgnoreCase)) { throw 'Release manifest: invalid proxy ZIP name.' }
     if (-not (Test-RaSha256Text $proxy.ZipSha256)) { throw 'Release manifest: bad proxy ZIP hash.' }
     if (-not $proxy.Files -or -not $proxy.Files.Contains($script:RaProxyBundlePath)) { throw 'Release manifest: proxy asset without proxy/version.dll.' }
     foreach ($k in $proxy.Files.Keys) {
         if (-not (Test-RaSha256Text $proxy.Files[$k])) { throw "Release manifest: bad hash for $k" }
-        if ($k -notmatch $script:RaManifestPathPattern -or $k -match $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
+        if ($k -cnotmatch $script:RaManifestPathPattern -or $k -cmatch $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
         if ($Manifest.Files.Contains($k)) { throw "Release manifest: $k is listed twice." }
     }
 }

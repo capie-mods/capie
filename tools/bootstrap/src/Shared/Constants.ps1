@@ -134,6 +134,8 @@ $script:RaGitHubDownloadPrefixFormat = 'https://github.com/{0}/releases/download
 # What a player is told to open or run when the installed CAPIE does not support the game build.
 $script:RaGitHubLatestPageFormat = 'https://github.com/{0}/releases/latest'
 $script:RaGitHubLatestInstallerFormat = 'https://github.com/{0}/releases/latest/download/install.ps1'
+# Latest release asset by name without the GitHub API (no hourly request limit): repo, asset name.
+$script:RaGitHubLatestAssetFormat = 'https://github.com/{0}/releases/latest/download/{1}'
 # Release page of one version (its notes list the SHA-256 of every asset): repo, tag prefix, version.
 $script:RaGitHubReleasePageFormat = 'https://github.com/{0}/releases/tag/{1}{2}'
 $script:RaManifestAssetName = 'release-manifest.json'
@@ -148,6 +150,10 @@ $script:RaHttpsPrefixPattern = '^https://'
 $script:RaHttpUserAgent = 'RenameAnything-Bootstrap'
 $script:RaHttpAccept = 'application/vnd.github+json, application/octet-stream'
 $script:RaReleaseTagPrefix = 'v'
+# Exception.Data key of the HTTP status (RaHttpGet); 403 and 429 from the API mean its hourly limit is used up.
+$script:RaHttpStatusKey = 'RaHttpStatus'
+$script:RaGitHubApiPrefix = 'https://api.github.com/'
+$script:RaHttpLimitStatuses = @(403, 429)
 
 # --- Interaction ----------------------------------------------------------
 $script:RaYesAnswers = @('y', 'yes')

@@ -3402,3 +3402,106 @@ Describe 'Update CAPIE shortcut (with the game shortcut, and in the Start menu)'
         @(Get-ChildItem -LiteralPath (& $script:RaDesktopPath) -Filter 'Update CAPIE.lnk').Count | Should Be 0
     }
 }
+
+function Set-TestCulture {
+    <#
+    .SYNOPSIS
+        Sets the current thread culture and returns the previous one.
+    .DESCRIPTION
+        Windows PowerShell 5.1 folds "I" to a dotless "i" in -match under tr-TR and az-Latn-AZ.
+    .PARAMETER Name
+        Culture name.
+    .OUTPUTS
+        System.Globalization.CultureInfo
+    .EXAMPLE
+        $saved = Set-TestCulture 'tr-TR'
+    #>
+    [CmdletBinding()]
+    [OutputType([Globalization.CultureInfo])]
+    param([Parameter(Mandatory, Position = 0)][string]$Name)
+    $thread = [Threading.Thread]::CurrentThread
+    $saved = $thread.CurrentCulture
+    $thread.CurrentCulture = [Globalization.CultureInfo]::GetCultureInfo($Name)
+    return $saved
+}
+
+function New-HttpStatusError {
+    <#
+    .SYNOPSIS
+        An exception that carries an HTTP status the way RaHttpGet records it.
+    .DESCRIPTION
+        For fake network adapters.
+    .PARAMETER Status
+        HTTP status code.
+    .OUTPUTS
+        System.Exception
+    .EXAMPLE
+        throw (New-HttpStatusError 403)
+    #>
+    [CmdletBinding()]
+    [OutputType([Exception])]
+    param([Parameter(Mandatory, Position = 0)][int]$Status)
+    $e = New-Object System.Net.WebException("The remote server returned an error: ($Status).")
+    $e.Data[$script:RaHttpStatusKey] = $Status
+    return $e
+}
+
+Describe 'Turkish and Azerbaijani culture (dotless i) and the GitHub API limit (403)' {
+    It 'the pinned manifest (CAPIE-x.y.z-win64.zip) passes its checks under tr-TR and az-Latn-AZ' {
+        foreach ($name in 'tr-TR', 'az-Latn-AZ') {
+            $saved = Set-TestCulture $name
+            try { Test-RaManifest $origPinned } finally { [Threading.Thread]::CurrentThread.CurrentCulture = $saved }
+        }
+        Test-RaSha256Text ('ABCDEF' + ('0' * 58)) | Should Be $true
+    }
+    It 'Invoke-RaMain runs with the invariant culture and gives the caller''s culture back' {
+        $e = Initialize-UpdateEnv 'culture-main'
+        [void](New-SignedRelease -Dir $e.Dir -Version '0.2.0' -KeyPath $e.Key -GameSha @($e.GameSha))
+        $script:seenCulture = $null
+        $script:fakeInner = $script:RaHttpGet
+        $script:RaHttpGet = { param($u) $script:seenCulture = [Threading.Thread]::CurrentThread.CurrentCulture.Name; & $script:fakeInner $u }
+        $saved = Set-TestCulture 'tr-TR'
+        try {
+            (Invoke-RaMain @{ LoadMethod = 'Launcher'; CheckUpdate = $true; Yes = $true; SteamRoot = $e.Steam }) | Should Be 0
+            [Threading.Thread]::CurrentThread.CurrentCulture.Name | Should Be 'tr-TR'
+        } finally { [Threading.Thread]::CurrentThread.CurrentCulture = $saved }
+        $script:seenCulture | Should Be ''
+    }
+    It 'API 403: the latest release comes from releases/latest/download, verified, with URLs of its tag' {
+        $e = Initialize-UpdateEnv 'api-limit'
+        $rel = New-SignedRelease -Dir $e.Dir -Version '0.2.0' -KeyPath $e.Key -GameSha @($e.GameSha)
+        $latest = 'https://github.com/test-owner/test-repo/releases/latest/download/'
+        $script:fakeWeb[$latest + 'release-manifest.json'] = $script:fakeWeb["$($rel.Base)/release-manifest.json"]
+        $script:fakeWeb[$latest + 'release-manifest.json.sig'] = $script:fakeWeb["$($rel.Base)/release-manifest.json.sig"]
+        $script:fakeInner = $script:RaHttpGet
+        $script:RaHttpGet = { param($u) if ($u -eq $fakeGitHubApiUrl) { [void]$script:requested.Add($u); throw (New-HttpStatusError 403) }; & $script:fakeInner $u }
+        $script:requested.Clear()
+        $r = Get-RaRemoteRelease $null
+        $r.Manifest.Version | Should Be '0.2.0'
+        $r.ZipUrl | Should Be "$($rel.Base)/$($rel.ZipName)"
+        $r.InstallerSource | Should Be $null
+        @($script:requested) -join '|' | Should Be ($fakeGitHubApiUrl, ($latest + 'release-manifest.json'), ($latest + 'release-manifest.json.sig') -join '|')
+        (Invoke-RaMain @{ LoadMethod = 'Launcher'; Update = $true; Yes = $true; SteamRoot = $e.Steam }) | Should Be 0
+        Get-CurrentTargetName | Should Be '0.2.0'
+    }
+    It 'API 403 and no direct download: one readable error that says to wait, nothing changed' {
+        $e = Initialize-UpdateEnv 'api-limit-fail'
+        [void](New-SignedRelease -Dir $e.Dir -Version '0.2.0' -KeyPath $e.Key)
+        $script:RaHttpGet = { param($u) throw (New-HttpStatusError 403) }
+        Assert-RaThrow { Get-RaRemoteRelease $null } 'Wait an hour'
+        Assert-RaThrow { Get-RaReleaseList } 'Wait an hour'
+        (Invoke-RaMain @{ LoadMethod = 'Launcher'; Update = $true; Yes = $true; SteamRoot = $e.Steam }) | Should Be 1
+        Get-CurrentTargetName | Should Be '0.1.0'
+    }
+    It 'other HTTP errors are not read as the limit: no direct download, the error stays' {
+        [void](Reset-Env 'api-404')
+        $script:RaGitHubRepo = 'test-owner/test-repo'
+        $script:RaHttpGet = { param($u) [void]$script:requested.Add($u); throw (New-HttpStatusError 404) }
+        Assert-RaThrow { Get-RaRemoteRelease $null } '(404)'
+        $script:requested.Count | Should Be 1
+        $script:RaHttpGet = { param($u) throw (New-HttpStatusError 403) }
+        Assert-RaThrow { Get-RaHttpContent 'https://github.com/test-owner/test-repo/releases/download/v0.2.0/x.zip' } '(403)'
+        Get-RaHttpStatus (New-Object System.Exception('outer', (New-HttpStatusError 429))) | Should Be 429
+        Get-RaHttpStatus (New-Object System.Exception('plain')) | Should Be 0
+    }
+}

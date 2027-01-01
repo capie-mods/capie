@@ -356,6 +356,8 @@ $script:RaGitHubDownloadPrefixFormat = 'https://github.com/{0}/releases/download
 # What a player is told to open or run when the installed CAPIE does not support the game build.
 $script:RaGitHubLatestPageFormat = 'https://github.com/{0}/releases/latest'
 $script:RaGitHubLatestInstallerFormat = 'https://github.com/{0}/releases/latest/download/install.ps1'
+# Latest release asset by name without the GitHub API (no hourly request limit): repo, asset name.
+$script:RaGitHubLatestAssetFormat = 'https://github.com/{0}/releases/latest/download/{1}'
 # Release page of one version (its notes list the SHA-256 of every asset): repo, tag prefix, version.
 $script:RaGitHubReleasePageFormat = 'https://github.com/{0}/releases/tag/{1}{2}'
 $script:RaManifestAssetName = 'release-manifest.json'
@@ -370,6 +372,10 @@ $script:RaHttpsPrefixPattern = '^https://'
 $script:RaHttpUserAgent = 'RenameAnything-Bootstrap'
 $script:RaHttpAccept = 'application/vnd.github+json, application/octet-stream'
 $script:RaReleaseTagPrefix = 'v'
+# Exception.Data key of the HTTP status (RaHttpGet); 403 and 429 from the API mean its hourly limit is used up.
+$script:RaHttpStatusKey = 'RaHttpStatus'
+$script:RaGitHubApiPrefix = 'https://api.github.com/'
+$script:RaHttpLimitStatuses = @(403, 429)
 
 # --- Interaction ----------------------------------------------------------
 $script:RaYesAnswers = @('y', 'yes')
@@ -544,6 +550,15 @@ $script:RaHttpGet = {
         $wc.Headers['User-Agent'] = $script:RaHttpUserAgent
         $wc.Headers['Accept'] = $script:RaHttpAccept
         return , $wc.DownloadData($Url)
+    } catch {
+        # Keep the HTTP status for Get-RaHttpStatus (the message text is localized by Windows).
+        # PowerShell wraps the WebException in a MethodInvocationException.
+        for ($x = $_.Exception; $x; $x = $x.InnerException) {
+            if ($x -is [Net.WebException] -and $x.Response -is [Net.HttpWebResponse]) {
+                $x.Data[$script:RaHttpStatusKey] = [int]$x.Response.StatusCode
+            }
+        }
+        throw
     } finally { $wc.Dispose() }
 }
 
@@ -687,7 +702,40 @@ function Get-RaHttpContent {
     [OutputType([byte[]], [object[]])]
     param([Parameter(Mandatory, Position = 0)][ValidateNotNullOrEmpty()][string]$Url)
     if ($Url -notmatch $script:RaHttpsPrefixPattern) { throw "Refusing non-HTTPS URL: $Url" }
-    return , ([byte[]](& $script:RaHttpGet $Url))
+    try {
+        return , ([byte[]](& $script:RaHttpGet $Url))
+    } catch {
+        $status = Get-RaHttpStatus $_.Exception
+        $api = $Url.StartsWith($script:RaGitHubApiPrefix, [StringComparison]::OrdinalIgnoreCase)
+        if (-not $api -or $script:RaHttpLimitStatuses -notcontains $status) { throw }
+        # The API's hourly limit (403/429) gets one readable explanation; the status stays in Data.
+        $e = New-Object System.InvalidOperationException((Get-RaText 'ApiLimitedFailed' @($status)), $_.Exception)
+        $e.Data[$script:RaHttpStatusKey] = $status
+        throw $e
+    }
+}
+
+function Get-RaHttpStatus {
+    <#
+    .SYNOPSIS
+        The HTTP status recorded on an exception or one of its inner exceptions, or 0.
+    .DESCRIPTION
+        RaHttpGet stores the status of a failed response in Exception.Data (key
+        $script:RaHttpStatusKey); PowerShell may wrap that exception on the way up.
+    .PARAMETER Exception
+        Exception to inspect.
+    .OUTPUTS
+        System.Int32
+    .EXAMPLE
+        Get-RaHttpStatus $_.Exception
+    #>
+    [CmdletBinding()]
+    [OutputType([int])]
+    param([Parameter(Position = 0)][AllowNull()][Exception]$Exception)
+    for ($e = $Exception; $e; $e = $e.InnerException) {
+        if ($e.Data.Contains($script:RaHttpStatusKey)) { return [int]$e.Data[$script:RaHttpStatusKey] }
+    }
+    return 0
 }
 #endregion Shared/Adapters.ps1
 
@@ -814,6 +862,14 @@ $script:RaMessages = @{
     DisableDone                ='Disabled. Steam starts the game without CAPIE. Files stay installed; run -SteamLaunchOption to turn it on again.'
     PurgeDone                  = 'Uninstalled. No files of this setup are left, and the Steam launch options are as they were before.'
     ReleaseVerified            = 'Release {0}: signed manifest verified.'
+    ApiLimited                 = @(
+        'GitHub refused the release check (HTTP {0}), usually because its limit of requests per hour from your ',
+        'internet address is used up. Trying the direct download instead.'
+    ) -join ''
+    ApiLimitedFailed           = @(
+        'GitHub refused the request (HTTP {0}). Its limit of requests per hour from your internet address is ',
+        'probably used up (a VPN or a shared network uses it up faster). Wait an hour and try again.'
+    ) -join ''
     AntivirusBlocked           = @(
         "Your antivirus blocked {0} as a virus or potentially unwanted software, so setup could not read it:`n",
         "  {1}`n",
@@ -1741,7 +1797,7 @@ function Test-RaSha256Text {
     [CmdletBinding()]
     [OutputType([bool])]
     param([Parameter(Position = 0)][AllowNull()][AllowEmptyString()][string]$Value)
-    return ($Value -match $script:RaSha256Pattern)
+    return ($Value -cmatch $script:RaSha256Pattern)
 }
 
 function Test-RaManifest {
@@ -1765,15 +1821,15 @@ function Test-RaManifest {
     [CmdletBinding()]
     [OutputType([void])]
     param([Parameter(Mandatory, Position = 0)][System.Collections.IDictionary]$Manifest)
-    if ($Manifest.Version -notmatch $script:RaVersionPattern) { throw 'Release manifest: invalid version.' }
+    if ($Manifest.Version -cnotmatch $script:RaVersionPattern) { throw 'Release manifest: invalid version.' }
     if (-not (Test-RaSha256Text $Manifest.ZipSha256)) {
         throw 'Pinned release manifest is not configured (ZipSha256 placeholder). No release is published for this script yet; refusing to install.'
     }
-    if ($Manifest.ZipName -notmatch $script:RaZipNamePattern) { throw 'Release manifest: invalid ZIP name.' }
+    if ($Manifest.ZipName -cnotmatch $script:RaZipNamePattern) { throw 'Release manifest: invalid ZIP name.' }
     if ($Manifest.Files.Count -lt 1) { throw 'Release manifest: no files.' }
     foreach ($k in $Manifest.Files.Keys) {
         if (-not (Test-RaSha256Text $Manifest.Files[$k])) { throw "Release manifest: bad hash for $k" }
-        if ($k -notmatch $script:RaManifestPathPattern -or $k -match $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
+        if ($k -cnotmatch $script:RaManifestPathPattern -or $k -cmatch $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
     }
     if (-not $Manifest.Files.Contains($script:RaLauncherExeName)) { throw 'Release manifest: launcher missing.' }
     if (-not $Manifest.Contains('SupportedGameSha256')) { $Manifest['SupportedGameSha256'] = @() }
@@ -1789,12 +1845,12 @@ function Test-RaManifest {
     $proxy = $Manifest.Proxy
     if ($null -eq $proxy) { return }
     # Optional separate proxy asset (CAPIE 1.6.1+): its own ZIP, only for -LoadMethod Proxy.
-    if ($proxy.ZipName -notmatch $script:RaZipNamePattern -or $proxy.ZipName -ieq $Manifest.ZipName) { throw 'Release manifest: invalid proxy ZIP name.' }
+    if ($proxy.ZipName -cnotmatch $script:RaZipNamePattern -or [string]::Equals([string]$proxy.ZipName, [string]$Manifest.ZipName, [StringComparison]::OrdinalIgnoreCase)) { throw 'Release manifest: invalid proxy ZIP name.' }
     if (-not (Test-RaSha256Text $proxy.ZipSha256)) { throw 'Release manifest: bad proxy ZIP hash.' }
     if (-not $proxy.Files -or -not $proxy.Files.Contains($script:RaProxyBundlePath)) { throw 'Release manifest: proxy asset without proxy/version.dll.' }
     foreach ($k in $proxy.Files.Keys) {
         if (-not (Test-RaSha256Text $proxy.Files[$k])) { throw "Release manifest: bad hash for $k" }
-        if ($k -notmatch $script:RaManifestPathPattern -or $k -match $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
+        if ($k -cnotmatch $script:RaManifestPathPattern -or $k -cmatch $script:RaDotSegmentPattern) { throw "Release manifest: unsafe path $k" }
         if ($Manifest.Files.Contains($k)) { throw "Release manifest: $k is listed twice." }
     }
 }
@@ -2959,7 +3015,7 @@ function Remove-RaUnusedVersion {
     if (-not (Test-Path -LiteralPath $script:RaRoot)) { return }
     foreach ($d in Get-ChildItem -LiteralPath $script:RaRoot -Directory -Force) {
         if (Test-RaReparsePoint $d) { continue }
-        if ($d.Name -match $script:RaVersionPattern -and $keep -notcontains $d.Name) {
+        if ($d.Name -cmatch $script:RaVersionPattern -and $keep -notcontains $d.Name) {
             if ($script:RaDry) {
                 Write-RaLog "[dry-run] would remove old version $($d.FullName)" -Level PLAN
                 continue
@@ -5036,7 +5092,9 @@ function Get-RaRemoteRelease {
         Offline (-LocalManifestPath): reads <path> and <path>.sig. Online: exactly one
         GitHub API request plus the two small manifest assets, only on explicit user
         request. The signature must verify with the pinned key, the tag must match the
-        manifest version and every asset URL must be under this repository's releases.
+        manifest version and every asset URL must be under this repository's releases. When the
+        API refuses the request (403/429), Get-RaLatestReleaseDirect fetches the same two assets
+        without it.
         InstallerSource names the release's install.ps1 (asset URL, or install.ps1 next to an
         offline manifest) when the signed manifest lists it; it is not downloaded here.
     .PARAMETER LocalManifestPath
@@ -5062,7 +5120,18 @@ function Get-RaRemoteRelease {
     }
     $api = $script:RaGitHubLatestReleaseUrlFormat -f $script:RaGitHubRepo
     Write-RaLog "Checking $api (no identifiers are sent)"
-    $rel = (ConvertFrom-RaUtf8 (Get-RaHttpContent $api)) | ConvertFrom-Json
+    try {
+        $rel = (ConvertFrom-RaUtf8 (Get-RaHttpContent $api)) | ConvertFrom-Json
+    } catch {
+        $status = Get-RaHttpStatus $_.Exception
+        if ($script:RaHttpLimitStatuses -notcontains $status) { throw }
+        Write-RaLog (Get-RaText 'ApiLimited' @($status)) -Level WARN
+        try { return (Get-RaLatestReleaseDirect) } catch {
+            # Only a refused direct download gets the same explanation; a bad signature stays as it is.
+            if ((Get-RaHttpStatus $_.Exception) -eq 0) { throw }
+            throw (New-Object System.InvalidOperationException((Get-RaText 'ApiLimitedFailed' @($status)), $_.Exception))
+        }
+    }
     $assets = @{}
     foreach ($a in @($rel.assets)) { $assets[[string]$a.name] = [string]$a.browser_download_url }
     foreach ($n in $script:RaManifestAssetName, $script:RaSignatureAssetName) {
@@ -5083,6 +5152,35 @@ function Get-RaRemoteRelease {
         $installerUrl = $assets[$script:RaInstallerAssetName]
     }
     return [pscustomobject]@{ Manifest = $m; ZipUrl = $zipUrl; InstallerSource = $installerUrl }
+}
+
+function Get-RaLatestReleaseDirect {
+    <#
+    .SYNOPSIS
+        Fetches and verifies the latest signed release manifest without the GitHub API.
+    .DESCRIPTION
+        Used when the API refuses the request (403/429: its hourly limit per internet address).
+        github.com/<repo>/releases/latest/download/<asset> redirects to the newest release and has
+        no such limit. The signature must verify with the pinned key; the ZIP and installer URLs
+        are built from the signed version, so they stay under this repository's releases.
+    .OUTPUTS
+        System.Management.Automation.PSCustomObject (Manifest, ZipUrl, InstallerSource)
+    .EXAMPLE
+        Get-RaLatestReleaseDirect
+    #>
+    [CmdletBinding()]
+    [OutputType([psobject])]
+    param()
+    $mUrl = $script:RaGitHubLatestAssetFormat -f $script:RaGitHubRepo, $script:RaManifestAssetName
+    $sigUrl = $script:RaGitHubLatestAssetFormat -f $script:RaGitHubRepo, $script:RaSignatureAssetName
+    Write-RaLog "Checking $mUrl (no identifiers are sent)"
+    $mBytes = Get-RaHttpContent $mUrl
+    $sigText = ConvertFrom-RaUtf8 (Get-RaHttpContent $sigUrl)
+    $m = Assert-RaSignedManifest $mBytes $sigText
+    Write-RaLog (Get-RaText 'ReleaseVerified' @($m.Version))
+    $base = ($script:RaGitHubDownloadPrefixFormat -f $script:RaGitHubRepo) + "$($script:RaReleaseTagPrefix)$($m.Version)/"
+    $installerUrl = if ($m.Installer) { $base + $script:RaInstallerAssetName } else { $null }
+    return [pscustomobject]@{ Manifest = $m; ZipUrl = $base + $m.ZipName; InstallerSource = $installerUrl }
 }
 
 function Invoke-RaCheckUpdate {
@@ -5345,7 +5443,7 @@ function Get-RaReleaseList {
     foreach ($rel in @($data)) {
         if ($null -eq $rel -or [bool]$rel.draft) { continue }
         $version = ([string]$rel.tag_name).TrimStart($script:RaReleaseTagPrefix)
-        if ($version -notmatch $script:RaVersionPattern) { continue }
+        if ($version -cnotmatch $script:RaVersionPattern) { continue }
         $assets = @{}
         foreach ($a in @($rel.assets)) { if ($a) { $assets[[string]$a.name] = [string]$a.browser_download_url } }
         $signed = $true
@@ -7388,6 +7486,33 @@ function Invoke-RaMain {
     .SYNOPSIS
         Runs the bootstrap with the given options and returns the exit code.
     .DESCRIPTION
+        Runs Invoke-RaMainCore with the invariant culture and puts the caller's culture back
+        afterwards. Windows PowerShell 5.1 compares -match, -like and -ieq by the current
+        culture: on a Turkish or Azerbaijani system "I" folds to a dotless "i", so a file name
+        like CAPIE-1.7.5-win64.zip failed the manifest check.
+    .PARAMETER P
+        Option table; keys are the script's parameter names, missing keys mean "not given".
+    .OUTPUTS
+        System.Int32
+    .EXAMPLE
+        exit (Invoke-RaMain @{ Install = $true })
+    #>
+    [CmdletBinding()]
+    [OutputType([int])]
+    param([Parameter(Mandatory, Position = 0)][hashtable]$P)
+    $thread = [Threading.Thread]::CurrentThread
+    $saved = $thread.CurrentCulture
+    try {
+        $thread.CurrentCulture = [Globalization.CultureInfo]::InvariantCulture
+        return (Invoke-RaMainCore $P)
+    } finally { $thread.CurrentCulture = $saved }
+}
+
+function Invoke-RaMainCore {
+    <#
+    .SYNOPSIS
+        Runs the bootstrap with the given options and returns the exit code.
+    .DESCRIPTION
         Enables strict mode and Stop error handling for this call only (never for the
         caller's session under irm | iex), then dispatches. Any error is logged as
         FAILED and turned into exit code 1. Without an action switch on a console that
@@ -7398,7 +7523,7 @@ function Invoke-RaMain {
     .OUTPUTS
         System.Int32
     .EXAMPLE
-        Invoke-RaMain @{ Install = $true; Yes = $true }
+        Invoke-RaMainCore @{ Install = $true; Yes = $true }
     #>
     [CmdletBinding()]
     [OutputType([int])]
@@ -7410,7 +7535,7 @@ function Invoke-RaMain {
     if ($options.Purge -and -not $options.Uninstall) { $options.Purge = $null }
     if ($options.Latest -and -not ($options.Install -or $options.Update)) { $options.Install = $true }
     if ($options.Version) {
-        if (([string]$options.Version).TrimStart($script:RaReleaseTagPrefix) -notmatch $script:RaVersionPattern) {
+        if (([string]$options.Version).TrimStart($script:RaReleaseTagPrefix) -cnotmatch $script:RaVersionPattern) {
             Write-RaHost (Get-RaText 'Failed' @("-Version needs a version like 1.5.0, not '$($options.Version)'."))
             return $script:RaExitFailure
         }

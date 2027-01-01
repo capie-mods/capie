@@ -120,6 +120,14 @@ $script:RaMessages = @{
     DisableDone                ='Disabled. Steam starts the game without CAPIE. Files stay installed; run -SteamLaunchOption to turn it on again.'
     PurgeDone                  = 'Uninstalled. No files of this setup are left, and the Steam launch options are as they were before.'
     ReleaseVerified            = 'Release {0}: signed manifest verified.'
+    ApiLimited                 = @(
+        'GitHub refused the release check (HTTP {0}), usually because its limit of requests per hour from your ',
+        'internet address is used up. Trying the direct download instead.'
+    ) -join ''
+    ApiLimitedFailed           = @(
+        'GitHub refused the request (HTTP {0}). Its limit of requests per hour from your internet address is ',
+        'probably used up (a VPN or a shared network uses it up faster). Wait an hour and try again.'
+    ) -join ''
     AntivirusBlocked           = @(
         "Your antivirus blocked {0} as a virus or potentially unwanted software, so setup could not read it:`n",
         "  {1}`n",

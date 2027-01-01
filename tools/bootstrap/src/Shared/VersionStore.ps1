@@ -344,7 +344,7 @@ function Remove-RaUnusedVersion {
     if (-not (Test-Path -LiteralPath $script:RaRoot)) { return }
     foreach ($d in Get-ChildItem -LiteralPath $script:RaRoot -Directory -Force) {
         if (Test-RaReparsePoint $d) { continue }
-        if ($d.Name -match $script:RaVersionPattern -and $keep -notcontains $d.Name) {
+        if ($d.Name -cmatch $script:RaVersionPattern -and $keep -notcontains $d.Name) {
             if ($script:RaDry) {
                 Write-RaLog "[dry-run] would remove old version $($d.FullName)" -Level PLAN
                 continue

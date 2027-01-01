@@ -395,6 +395,33 @@ function Invoke-RaMain {
     .SYNOPSIS
         Runs the bootstrap with the given options and returns the exit code.
     .DESCRIPTION
+        Runs Invoke-RaMainCore with the invariant culture and puts the caller's culture back
+        afterwards. Windows PowerShell 5.1 compares -match, -like and -ieq by the current
+        culture: on a Turkish or Azerbaijani system "I" folds to a dotless "i", so a file name
+        like CAPIE-1.7.5-win64.zip failed the manifest check.
+    .PARAMETER P
+        Option table; keys are the script's parameter names, missing keys mean "not given".
+    .OUTPUTS
+        System.Int32
+    .EXAMPLE
+        exit (Invoke-RaMain @{ Install = $true })
+    #>
+    [CmdletBinding()]
+    [OutputType([int])]
+    param([Parameter(Mandatory, Position = 0)][hashtable]$P)
+    $thread = [Threading.Thread]::CurrentThread
+    $saved = $thread.CurrentCulture
+    try {
+        $thread.CurrentCulture = [Globalization.CultureInfo]::InvariantCulture
+        return (Invoke-RaMainCore $P)
+    } finally { $thread.CurrentCulture = $saved }
+}
+
+function Invoke-RaMainCore {
+    <#
+    .SYNOPSIS
+        Runs the bootstrap with the given options and returns the exit code.
+    .DESCRIPTION
         Enables strict mode and Stop error handling for this call only (never for the
         caller's session under irm | iex), then dispatches. Any error is logged as
         FAILED and turned into exit code 1. Without an action switch on a console that
@@ -405,7 +432,7 @@ function Invoke-RaMain {
     .OUTPUTS
         System.Int32
     .EXAMPLE
-        Invoke-RaMain @{ Install = $true; Yes = $true }
+        Invoke-RaMainCore @{ Install = $true; Yes = $true }
     #>
     [CmdletBinding()]
     [OutputType([int])]
@@ -417,7 +444,7 @@ function Invoke-RaMain {
     if ($options.Purge -and -not $options.Uninstall) { $options.Purge = $null }
     if ($options.Latest -and -not ($options.Install -or $options.Update)) { $options.Install = $true }
     if ($options.Version) {
-        if (([string]$options.Version).TrimStart($script:RaReleaseTagPrefix) -notmatch $script:RaVersionPattern) {
+        if (([string]$options.Version).TrimStart($script:RaReleaseTagPrefix) -cnotmatch $script:RaVersionPattern) {
             Write-RaHost (Get-RaText 'Failed' @("-Version needs a version like 1.5.0, not '$($options.Version)'."))
             return $script:RaExitFailure
         }

@@ -82,7 +82,9 @@ function Get-RaRemoteRelease {
         Offline (-LocalManifestPath): reads <path> and <path>.sig. Online: exactly one
         GitHub API request plus the two small manifest assets, only on explicit user
         request. The signature must verify with the pinned key, the tag must match the
-        manifest version and every asset URL must be under this repository's releases.
+        manifest version and every asset URL must be under this repository's releases. When the
+        API refuses the request (403/429), Get-RaLatestReleaseDirect fetches the same two assets
+        without it.
         InstallerSource names the release's install.ps1 (asset URL, or install.ps1 next to an
         offline manifest) when the signed manifest lists it; it is not downloaded here.
     .PARAMETER LocalManifestPath
@@ -108,7 +110,18 @@ function Get-RaRemoteRelease {
     }
     $api = $script:RaGitHubLatestReleaseUrlFormat -f $script:RaGitHubRepo
     Write-RaLog "Checking $api (no identifiers are sent)"
-    $rel = (ConvertFrom-RaUtf8 (Get-RaHttpContent $api)) | ConvertFrom-Json
+    try {
+        $rel = (ConvertFrom-RaUtf8 (Get-RaHttpContent $api)) | ConvertFrom-Json
+    } catch {
+        $status = Get-RaHttpStatus $_.Exception
+        if ($script:RaHttpLimitStatuses -notcontains $status) { throw }
+        Write-RaLog (Get-RaText 'ApiLimited' @($status)) -Level WARN
+        try { return (Get-RaLatestReleaseDirect) } catch {
+            # Only a refused direct download gets the same explanation; a bad signature stays as it is.
+            if ((Get-RaHttpStatus $_.Exception) -eq 0) { throw }
+            throw (New-Object System.InvalidOperationException((Get-RaText 'ApiLimitedFailed' @($status)), $_.Exception))
+        }
+    }
     $assets = @{}
     foreach ($a in @($rel.assets)) { $assets[[string]$a.name] = [string]$a.browser_download_url }
     foreach ($n in $script:RaManifestAssetName, $script:RaSignatureAssetName) {
@@ -129,6 +142,35 @@ function Get-RaRemoteRelease {
         $installerUrl = $assets[$script:RaInstallerAssetName]
     }
     return [pscustomobject]@{ Manifest = $m; ZipUrl = $zipUrl; InstallerSource = $installerUrl }
+}
+
+function Get-RaLatestReleaseDirect {
+    <#
+    .SYNOPSIS
+        Fetches and verifies the latest signed release manifest without the GitHub API.
+    .DESCRIPTION
+        Used when the API refuses the request (403/429: its hourly limit per internet address).
+        github.com/<repo>/releases/latest/download/<asset> redirects to the newest release and has
+        no such limit. The signature must verify with the pinned key; the ZIP and installer URLs
+        are built from the signed version, so they stay under this repository's releases.
+    .OUTPUTS
+        System.Management.Automation.PSCustomObject (Manifest, ZipUrl, InstallerSource)
+    .EXAMPLE
+        Get-RaLatestReleaseDirect
+    #>
+    [CmdletBinding()]
+    [OutputType([psobject])]
+    param()
+    $mUrl = $script:RaGitHubLatestAssetFormat -f $script:RaGitHubRepo, $script:RaManifestAssetName
+    $sigUrl = $script:RaGitHubLatestAssetFormat -f $script:RaGitHubRepo, $script:RaSignatureAssetName
+    Write-RaLog "Checking $mUrl (no identifiers are sent)"
+    $mBytes = Get-RaHttpContent $mUrl
+    $sigText = ConvertFrom-RaUtf8 (Get-RaHttpContent $sigUrl)
+    $m = Assert-RaSignedManifest $mBytes $sigText
+    Write-RaLog (Get-RaText 'ReleaseVerified' @($m.Version))
+    $base = ($script:RaGitHubDownloadPrefixFormat -f $script:RaGitHubRepo) + "$($script:RaReleaseTagPrefix)$($m.Version)/"
+    $installerUrl = if ($m.Installer) { $base + $script:RaInstallerAssetName } else { $null }
+    return [pscustomobject]@{ Manifest = $m; ZipUrl = $base + $m.ZipName; InstallerSource = $installerUrl }
 }
 
 function Invoke-RaCheckUpdate {

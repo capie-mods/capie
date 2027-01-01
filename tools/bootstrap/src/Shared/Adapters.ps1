@@ -101,6 +101,15 @@ $script:RaHttpGet = {
         $wc.Headers['User-Agent'] = $script:RaHttpUserAgent
         $wc.Headers['Accept'] = $script:RaHttpAccept
         return , $wc.DownloadData($Url)
+    } catch {
+        # Keep the HTTP status for Get-RaHttpStatus (the message text is localized by Windows).
+        # PowerShell wraps the WebException in a MethodInvocationException.
+        for ($x = $_.Exception; $x; $x = $x.InnerException) {
+            if ($x -is [Net.WebException] -and $x.Response -is [Net.HttpWebResponse]) {
+                $x.Data[$script:RaHttpStatusKey] = [int]$x.Response.StatusCode
+            }
+        }
+        throw
     } finally { $wc.Dispose() }
 }
 
@@ -244,5 +253,38 @@ function Get-RaHttpContent {
     [OutputType([byte[]], [object[]])]
     param([Parameter(Mandatory, Position = 0)][ValidateNotNullOrEmpty()][string]$Url)
     if ($Url -notmatch $script:RaHttpsPrefixPattern) { throw "Refusing non-HTTPS URL: $Url" }
-    return , ([byte[]](& $script:RaHttpGet $Url))
+    try {
+        return , ([byte[]](& $script:RaHttpGet $Url))
+    } catch {
+        $status = Get-RaHttpStatus $_.Exception
+        $api = $Url.StartsWith($script:RaGitHubApiPrefix, [StringComparison]::OrdinalIgnoreCase)
+        if (-not $api -or $script:RaHttpLimitStatuses -notcontains $status) { throw }
+        # The API's hourly limit (403/429) gets one readable explanation; the status stays in Data.
+        $e = New-Object System.InvalidOperationException((Get-RaText 'ApiLimitedFailed' @($status)), $_.Exception)
+        $e.Data[$script:RaHttpStatusKey] = $status
+        throw $e
+    }
+}
+
+function Get-RaHttpStatus {
+    <#
+    .SYNOPSIS
+        The HTTP status recorded on an exception or one of its inner exceptions, or 0.
+    .DESCRIPTION
+        RaHttpGet stores the status of a failed response in Exception.Data (key
+        $script:RaHttpStatusKey); PowerShell may wrap that exception on the way up.
+    .PARAMETER Exception
+        Exception to inspect.
+    .OUTPUTS
+        System.Int32
+    .EXAMPLE
+        Get-RaHttpStatus $_.Exception
+    #>
+    [CmdletBinding()]
+    [OutputType([int])]
+    param([Parameter(Position = 0)][AllowNull()][Exception]$Exception)
+    for ($e = $Exception; $e; $e = $e.InnerException) {
+        if ($e.Data.Contains($script:RaHttpStatusKey)) { return [int]$e.Data[$script:RaHttpStatusKey] }
+    }
+    return 0
 }
