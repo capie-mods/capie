@@ -26,15 +26,15 @@ $script:RaUpdatePublicKeyXml = '<RSAKeyValue><Modulus>21/rZrMx9hLPYwh/QMiCnXaOUe
 # "does NOT support your Hearts of Iron IV build" notice (and the release page and update
 # command), never a silent success. CAPIE 1.5.1 replaces them when it is released.
 $script:RaPinnedRelease = [ordered]@{
-    Version             = '1.7.5'
-    ZipName             = 'CAPIE-1.7.5-win64.zip'
-    ZipSha256           = '7AC26BFD8CF1675E44FFECD13BDD76E52A6CBDF6201D2BAC7ED0944BD8820A29'
+    Version             = '1.7.6'
+    ZipName             = 'CAPIE-1.7.6-win64.zip'
+    ZipSha256           = '8A87C3493AB2813431A253BBE76F48D0BC42A7507B263FDE2FE6185579D84E96'
     Files               = [ordered]@{
-        'RenameAnythingLauncher.exe' = '410369E7F7A112F3C7A858C4432F64BEF594692C1FFE102DBCFB94D0E4B48907'
+        'RenameAnythingLauncher.exe' = '898C2EE86DD37F9E8515731320BE1F401C91AB568623206D023C5027D3DD3ED8'
         'LICENSE.MinHook.txt'        = '4F21F857550D7BE854DA6EA5F2DA4E6775CA4E3FBB535E4F3D961C47D0BF3335'
-        'runtime/capie_core.dll'     = 'B00E2D0C035EB4E22A70F8C3F14E8B669E1EFDDB96D68451CC198190EF200473'
-        'runtime/capie_editor.dll'   = '52853887F836677F2F639562C175966ADD7F4E637640B5C9F6EA0539C1D929A1'
-        'runtime/capie_injector.exe' = '8C42AA11A53AFF1459152FF3AA18495A4536F49CA7B09ACE17AAA6916A013958'
+        'runtime/capie_core.dll'     = 'F01349A6D87ABE82B9D4CAC4AB14FB85FF41BF62F0A5BDDBB11FCC6AC1719952'
+        'runtime/capie_editor.dll'   = '85968CA5C3525725CB4FA96D96B28190BD09C26F79D80F76E42D0692FB32478B'
+        'runtime/capie_injector.exe' = 'DB04FD3581E22D9CA7A82FD5BB082DBD53EA7630C7973D72E286BF792C806906'
         'mod/capie.mod'              = '4B4E52AFA2F4A5865F962E3A7CACD996B9766235689798B17600A1AE815DF967'
         'mod/capie/descriptor.mod'   = '4F3669535A65DF48E581504649BEDA21EC5587DBDFE9435B05DC60D0B5F7218A'
         'mod/capie/thumbnail.png'    = 'D4BB22A36F572D354E49DCFB54DCF03F03BF844517F261FF2B9BC2D94CFD66FE'
@@ -43,8 +43,8 @@ $script:RaPinnedRelease = [ordered]@{
     SupportedGameSha256 = @('D4584FDAF6593CA08696715C8FB773A87BDE28727C92B6B7F796C9B01AAB16FE')
     # Separate proxy asset: downloaded only for -LoadMethod Proxy (the default Launcher install never reads it).
     Proxy               = [ordered]@{
-        ZipName   = 'CAPIE-1.7.5-proxy-win64.zip'
-        ZipSha256 = '6FE80C8290A32D09C154C06F5CFD1E18D73C6D105C232CC14FDB5BC004371F91'
-        Files     = [ordered]@{ 'proxy/version.dll' = '3B02ABC63CB438F8BB21087F09CFD8146AFE60BECE571389E64DA2FE1DC8D0E5' }
+        ZipName   = 'CAPIE-1.7.6-proxy-win64.zip'
+        ZipSha256 = 'E19E562F91400F4DB1B0F4A7F6B94D385438EB1ED76D3EAFC1CF2B0C84878087'
+        Files     = [ordered]@{ 'proxy/version.dll' = '0BE16EDF40D5155F1BBF4DD2698082E046A27FD0E21331C3F2F92989F9A666E8' }
     }
 }
