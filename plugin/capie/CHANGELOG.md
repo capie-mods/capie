@@ -7,6 +7,31 @@ release notes, so write it for players and mod authors. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the version is `capie_release` in
 `src/core/game_build.hpp`.
 
+## [1.7.6] - 2027-01-01
+
+Fixes for the setup. CAPIE itself is the same as 1.7.5: it still runs on HOI4 1.20.2.1 only, the
+script API is still level 9, and every mod that works with CAPIE 1.7.5 works without changes.
+
+### Fixed
+
+- On Windows set to Turkish or Azerbaijani, the setup stopped with "Release manifest: invalid ZIP
+  name." Windows PowerShell 5.1 compares text by the system language, and in these languages a
+  capital "I" (as in `CAPIE-1.7.5-win64.zip`) does not match "i". The setup now runs with the
+  invariant culture, puts your culture back when it ends, and checks file names, versions and
+  hashes letter by letter. An older `Update CAPIE.bat` still runs the old setup: on such a system,
+  run the PowerShell line from the install page once.
+- "Exception calling 'DownloadData' ... (403) Forbidden": GitHub allows a limited number of
+  requests per hour to its API from one internet address, and a VPN or a shared network uses it up
+  quickly. When the API refuses, the setup now fetches the signed manifest of the latest release
+  directly (`releases/latest/download`, which has no such limit) and checks its signature as
+  before. If that fails too, it says to wait an hour instead of showing the raw error.
+- `CAPIE_BUILD` answers `1.7.6`; the build number sent as `capie_ver` is `10706`.
+
+### Documentation
+
+- The install page explains Windows 11 Smart App Control: it blocks `capie_core.dll`, which is not
+  code-signed yet, and the launcher log then shows `injector exit code 13`.
+
 ## [1.7.5] - 2026-12-16
 
 Update for Hearts of Iron IV 1.20.2.1. Nothing else changed: the script API is still level 9, and every

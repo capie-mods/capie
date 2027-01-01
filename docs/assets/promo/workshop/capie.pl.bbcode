@@ -11,9 +11,16 @@ Ten przedmiot to przełącznik. Nie ma treści gry i nie zmienia żadnego pliku 
 [/list]
 Kolejność ładowania nie ma znaczenia. Trzymaj tylko jeden mod o nazwie CAPIE: przy lokalnej kopii o tej samej nazwie gra pomija ten przedmiot z Workshopu. Lokalna kopia instalatora nazywa się CAPIE (local copy) i nie jest instalowana, gdy subskrybujesz ten przedmiot.
 
-[b]Wersja przedpremierowa.[/b] Obecna wersja: CAPIE 1.7.5 (poziom API skryptów 9) dla HOI4 1.20.2.1. Na 1.20.2.1 startuje ze wszystkimi funkcjami włączonymi; zmianę nazw sprawdzono ostatnio w grze jednoosobowej na 1.20.2.0.
+[b]Wersja przedpremierowa.[/b] Obecna wersja: CAPIE 1.7.6 (poziom API skryptów 9) dla HOI4 1.20.2.1. Na 1.20.2.1 startuje ze wszystkimi funkcjami włączonymi; zmianę nazw sprawdzono ostatnio w grze jednoosobowej na 1.20.2.0.
 
-[h2]Co nowego w 1.7.5[/h2]
+[h2]Co nowego w 1.7.6[/h2]
+[list]
+[*]Instalator działa w Windows ustawionym na turecki lub azerski. Wcześniej kończył się komunikatem "Release manifest: invalid ZIP name." Uruchom raz linię instalacji poniżej; starszy Update CAPIE.bat nadal uruchamia stary instalator.
+[*]Gdy GitHub odrzuca sprawdzenie aktualizacji komunikatem "(403) Forbidden" (godzinny limit zapytań z jednego adresu, częsty przy VPN), instalator pobiera podpisane wydanie bezpośrednio.
+[*]Samo CAPIE się nie zmieniło względem 1.7.5.
+[/list]
+
+[h2]1.7.5[/h2]
 [list]
 [*]Obsługa HOI4 1.20.2.1. CAPIE 1.7.4 się na niej nie włącza: uruchom ponownie linię instalacji poniżej i wybierz [i]Install or update[/i] albo kliknij dwukrotnie Update CAPIE.bat.
 [/list]
@@ -83,7 +90,7 @@ CAPIE instaluje się małym narzędziem. Zamknij Steam albo pozwól, żeby narz�
 [code]irm https://github.com/capie-mods/capie/releases/latest/download/install.ps1 | iex[/code]
 Otworzy się menu: wybierz [i]Install or update[/i].
 [*][b]Pobranie z GitHuba.[/b] Pobierz ZIP, install.ps1 i dwa pliki release-manifest z [url=https://github.com/capie-mods/capie/releases/latest]najnowszego wydania[/url] do jednego folderu, a potem w PowerShell w tym folderze uruchom:
-[code].\install.ps1 -Install -PackagePath .\CAPIE-1.7.5-win64.zip[/code]
+[code].\install.ps1 -Install -PackagePath .\CAPIE-1.7.6-win64.zip[/code]
 [/list]
 Oba sposoby sprawdzają podpisany manifest wydania i SHA-256 każdego pliku, instalują do folderu użytkownika (nigdy do folderu gry) i dodają launcher CAPIE do opcji uruchamiania HOI4 w Steamie. To samo narzędzie aktualizuje, instaluje starszą wersję, wyłącza CAPIE albo je odinstalowuje.
 
@@ -100,6 +107,7 @@ Po naciśnięciu Graj Paradox Launcher zapisuje zestaw modów do pliku dlc_load.
 [*]Gry wieloosobowej nie sprawdzono z dwoma graczami. Przed grą wieloosobową wyłącz ten przedmiot.
 [*]Nikt jeszcze nie sprawdził, czy gra liczy ten przedmiot do sumy kontrolnej albo przy osiągnięciach.
 [*]Niektóre programy antywirusowe mogą ostrzegać przed CAPIE, bo ładuje się ono do procesu gry. Każde wydanie zostanie przeskanowane w VirusTotal, a linki do wyników trafią do informacji o wydaniu.
+[*]Smart App Control w Windows 11 blokuje CAPIE, bo jego pliki nie są jeszcze podpisane certyfikatem. Gra startuje wtedy bez CAPIE, a launcher.log pokazuje "injector exit code 13". Strona instalacji na witrynie CAPIE opisuje, jak to sprawdzić.
 [/list]
 
 [img]https://raw.githubusercontent.com/capie-mods/.github/main/workshop/capie/h-clean-game-pl.png[/img]

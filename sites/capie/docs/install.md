@@ -20,7 +20,7 @@ only the parts that need no native code, and usually says that CAPIE is missing.
 
 - Windows 10 or 11. CAPIE runs only on Windows.
 - Hearts of Iron IV 1.20.2.1 from Steam. The main menu shows the version in its bottom left
-  corner. CAPIE 1.7.5 supports only this build (CAPIE 1.7.4 supported only 1.20.2.0, CAPIE 1.7.3 supported only 1.20.1.0, CAPIE 1.7.2 supported only 1.20.0.0, CAPIE 1.6.2, 1.7.0 and 1.7.1 supported only 1.19.5.0). On any other build the game starts without
+  corner. CAPIE 1.7.6 and 1.7.5 support only this build (CAPIE 1.7.4 supported only 1.20.2.0, CAPIE 1.7.3 supported only 1.20.1.0, CAPIE 1.7.2 supported only 1.20.0.0, CAPIE 1.6.2, 1.7.0 and 1.7.1 supported only 1.19.5.0). On any other build the game starts without
   CAPIE. Copies from other stores have a different `hoi4.exe` and are not supported.
 - Windows PowerShell 5.1, which comes with Windows, or PowerShell 7. You do not need
   administrator rights.
@@ -160,6 +160,7 @@ Read the lines from the last start:
 | `playset unknown: ...` | `dlc_load.json` could not be read | start once from the Paradox Launcher with your playset, then try again |
 | `game ... sha256=... (unknown build)` | your game is not 1.20.2.1 from Steam | see [Wrong game version](#wrong-version) |
 | `bundle check failed: ...` | CAPIE files are damaged or changed, often by an antivirus | run the setup again and choose Install or update |
+| `injector exit code 13` | Windows did not let CAPIE's DLL load, usually Smart App Control | see [Smart App Control](#smart-app-control) |
 | `no game appeared in the started tree in time` | the game was started by another, already open Paradox Launcher | close the Paradox Launcher, then press Play in Steam |
 | `CAPIE loaded into pid=...` | CAPIE is running | if your mod still says it is missing, wait 20 seconds in the main menu and look again |
 
@@ -185,7 +186,9 @@ Work through these in order and test after each one:
    code into the game. Look in the antivirus history for `RenameAnythingLauncher.exe`,
    `capie_core.dll`, `capie_editor.dll` or `capie_injector.exe`, and restore or allow them as
    described in [The antivirus blocked a CAPIE file](#antivirus). Then run the setup again.
-7. If none of this helps, use the [proxy method](#proxy).
+7. On Windows 11, check Smart App Control. While it is on, CAPIE cannot load (see
+   [Smart App Control](#smart-app-control)); the proxy method does not help there either.
+8. If none of this helps, use the [proxy method](#proxy).
 
 ### The setup does not offer to change the launch options
 
@@ -219,6 +222,17 @@ first and restores it if the result differs from what it expected:
   files, download them again, and do not mix files from different releases.
 - "Get-FileHash : The file 'version.dll' cannot be read: ... contains a virus or potentially
   unwanted software" came from the setup of CAPIE 1.6.0 and older. See the next section.
+- "Release manifest: invalid ZIP name." came from the setup of CAPIE 1.7.5 and older on Windows
+  set to Turkish or Azerbaijani. Run the PowerShell line of way A again: it fetches the newest
+  setup, which works in every language. `Update CAPIE.bat` of an older version still runs its
+  old setup, so use way A once.
+- "Exception calling 'DownloadData' ... (403) Forbidden" means GitHub refused the request: it
+  allows only a limited number of requests per hour from one internet address, and a VPN or a
+  shared network uses them up quickly. Wait an hour and try again. Since CAPIE 1.7.6 the setup
+  then downloads the release directly and says so.
+- Some antivirus programs warn about the PowerShell line of way A itself, because it runs a
+  script downloaded from the internet. Use way B instead: download the files, read `install.ps1`
+  if you like, and check its SHA-256 against `SHA256SUMS.txt` on the release page.
 
 ### The antivirus blocked a CAPIE file { #antivirus }
 
@@ -249,9 +263,27 @@ show the same SHA-256 as `release-manifest.json` and `SHA256SUMS.txt` on the
 [release page](https://github.com/capie-mods/capie/releases/latest). Please do not turn your
 antivirus off; allowing that one file is enough.
 
+### Windows Smart App Control blocks CAPIE { #smart-app-control }
+
+Smart App Control in Windows 11 lets a program load only files that are signed with a code
+signing certificate or that Microsoft already knows. CAPIE's files are not code-signed yet, so
+with Smart App Control on, Windows stops `capie_core.dll` from loading into the game. The game
+starts normally, but without CAPIE: mods say CAPIE is missing, and `launcher.log` shows
+`injector exit code 13`.
+
+To check: open **Windows Security**, **App & browser control**, **Smart App Control settings**.
+If it says **On**, this is the cause. The Windows event log shows it too: **Event Viewer**,
+**Applications and Services Logs**, **Microsoft**, **Windows**, **CodeIntegrity**, **Operational**,
+an event 3077 that names `capie_core.dll`.
+
+Smart App Control has no exception for a single file, so CAPIE cannot run while it is on. Signed
+release files are planned. Whether to turn Smart App Control off is your decision; it protects
+your whole computer, not just the game, and on some Windows versions it cannot be turned on again
+without resetting Windows. CAPIE does not ask you to turn it off.
+
 ### Wrong game version { #wrong-version }
 
-CAPIE 1.7.5 works only with Hearts of Iron IV 1.20.2.1 from Steam (CAPIE 1.7.4 only with 1.20.2.0, CAPIE 1.7.3 only with 1.20.1.0, CAPIE 1.7.2 only with 1.20.0.0, CAPIE 1.6.2, 1.7.0 and 1.7.1 only with 1.19.5.0, CAPIE 1.6.1 only with 1.19.4.2, CAPIE 1.6.0 and 1.5.2 only with 1.19.4.1, CAPIE 1.5.1 only with 1.19.4.0, CAPIE 1.5.0 only with 1.19.3.0). On any other build,
+CAPIE 1.7.6 and 1.7.5 work only with Hearts of Iron IV 1.20.2.1 from Steam (CAPIE 1.7.4 only with 1.20.2.0, CAPIE 1.7.3 only with 1.20.1.0, CAPIE 1.7.2 only with 1.20.0.0, CAPIE 1.6.2, 1.7.0 and 1.7.1 only with 1.19.5.0, CAPIE 1.6.1 only with 1.19.4.2, CAPIE 1.6.0 and 1.5.2 only with 1.19.4.1, CAPIE 1.5.1 only with 1.19.4.0, CAPIE 1.5.0 only with 1.19.3.0). On any other build,
 including a beta branch, the game starts without CAPIE and shows a short notice. In Steam,
 open Properties, **Betas**, and choose "None". A yellow "not supported" warning in the Paradox
 Launcher's mod list only compares a mod's `supported_version` with your game and blocks

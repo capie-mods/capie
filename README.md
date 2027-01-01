@@ -21,10 +21,10 @@ The first mod built on it is [Rename Anything](https://github.com/capie-mods/ren
 
 > **Beta, nothing released yet.** There is no download, no Workshop item and no GitHub release.
 > Everything described as working was checked in the game on HOI4 1.19.3.0, in single player, on
-> development builds. CAPIE 1.7.5 moves to HOI4 1.20.2.1: it passes every offline check against the
-> new executable and starts in the game with every feature on; renaming in the game was last checked
-> on 1.20.2.0 (CAPIE 1.7.4), in single player. Multiplayer has never been tested with
-> two players, and we make no claim that it works.
+> development builds. CAPIE 1.7.5 moved to HOI4 1.20.2.1 (1.7.6 fixes only the setup): it passes
+> every offline check against the new executable and starts in the game with every feature on;
+> renaming in the game was last checked on 1.20.2.0 (CAPIE 1.7.4), in single player. Multiplayer
+> has never been tested with two players, and we make no claim that it works.
 
 Websites: [Rename Anything](https://capie-mods.github.io/rename-anything/) and [CAPIE](https://capie-mods.github.io/capie/).
 

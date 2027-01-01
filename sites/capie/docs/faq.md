@@ -16,6 +16,9 @@ potentially unwanted software" (usually the optional proxy `version.dll`), see
 [The antivirus blocked a CAPIE file](install.md#antivirus). Since CAPIE 1.6.1 the default
 launcher method does not need that file at all.
 
+On Windows 11 with Smart App Control on, CAPIE does not load at all, because its files are not
+code-signed yet. See [Smart App Control](install.md#smart-app-control).
+
 ## Does CAPIE change my game files?
 
 No. It never writes to the game folder. It works in memory while the game runs and is gone when
