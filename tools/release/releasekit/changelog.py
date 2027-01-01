@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 
 STEAM_CHANGENOTE_LIMIT = 8000
+STEAM_DESCRIPTION_LIMIT = 8000
 """Longest change note the tool sends to Steam (characters); longer notes are refused."""
 
 DRAFT_MARKER = re.compile(r"\bDRAFT\b")

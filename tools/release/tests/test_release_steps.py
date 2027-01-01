@@ -931,6 +931,22 @@ def test_draft_notes_are_never_sent(harness: Harness) -> None:
     assert harness.runner.mutating() == []
 
 
+def test_too_long_description_is_never_sent(harness: Harness) -> None:
+    """A description over Steam's 8000 characters fails before SteamCMD runs.
+
+    Args:
+        harness: Test harness.
+    """
+    description = harness.root / "plugin/capie/toggle-mod/workshop-description.en.txt"
+    description.write_text("x" * 8001, encoding="utf-8")
+    args = ("workshop", "--item", "capie-switch", "--steam-user", "maintainer", "--yes")
+    assert harness.run(*args, "--update-description") == 1
+    assert "has 8001 characters; Steam allows 8000" in harness.output
+    assert harness.runner.interactive == []
+    description.write_text("x" * 8000, encoding="utf-8")
+    assert harness.run(*args, "--update-description") == 0, harness.output
+
+
 def test_update_description_of_an_existing_item(harness: Harness) -> None:
     """--update-description sends title and description but leaves visibility alone.
 

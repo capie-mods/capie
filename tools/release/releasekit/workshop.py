@@ -264,6 +264,12 @@ def _texts(ctx: Context, item: WorkshopItem, version: str) -> tuple[str, list[st
     description = _description(ctx, item)
     if description is not None and changelog.is_draft(description):
         problems.append(f"{item.description_file} is still marked DRAFT")
+    if description is not None and len(description) > changelog.STEAM_DESCRIPTION_LIMIT:
+        # Steam refuses the whole update with "Invalid Parameter" (seen with CAPIE 1.7.6).
+        problems.append(
+            f"{item.description_file} has {len(description)} characters; Steam allows "
+            f"{changelog.STEAM_DESCRIPTION_LIMIT}"
+        )
     changenote = changelog.to_bbcode(notes or "")
     if len(changenote) > changelog.STEAM_CHANGENOTE_LIMIT:
         problems.append("change note longer than 8000 characters")
